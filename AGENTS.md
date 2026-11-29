@@ -135,13 +135,13 @@ The owner wants a polished, usable-looking website with a compact but visible De
 The Kosher Travel homepage should feel inviting for travellers, with soft sea-blue, mint and warm-sand shading, light card surfaces and gentle gradients. Keep contrast and mobile controls readable, the search-only hero and six section links. Replace the bold tight food close-up with a calmer real licensed food photograph; no generated photographs. A reference to an unreleased Beeper-like app is awaiting its name or URL, so do not claim to have identified or copied it.
 
 
-## Current owner direction — invitation-only accounts, normal product language
+## Current owner direction — public account registration, normal product language
 
 The owner has replaced the earlier development/demo presentation: use normal present-tense product language, as an operating website. Do not show our Demo badges, development strips, coming-soon pitches or repeated not-open wording. Keep real illustrative trips labelled as samples and preserve the existing travel-verification notice.
 
-Public authentication is LOGIN ONLY. No public signup tab, button or create-account invitation. A new account must use an expiring, single-use invitation link issued by the owner from Admin → Accounts. The server enforces the invitation, including identity binding and atomic consumption; hiding signup controls is not sufficient. Google signs in existing accounts only and must not silently create new accounts. Existing account access, recovery, shared login details and shared trips remain intact. Do not split customer stores.
+Anyone may create an account from the public login page with the existing contact verification flow. Keep signup rate limits, account recovery, and existing account and trip access. Previously issued invitations retain their identity, expiry, and single-use checks. Google sign-in uses existing accounts. Do not split customer stores.
 
-Keep purchases closed: normal product wording and private registration do not authorize charging or establish a one-/two-dollar itinerary price. The owner generates and copies links personally; do not send invitations or other messages through tools unless explicitly requested. Invitation credentials must not appear in logs, documents or persisted plaintext. No further app-reference question is needed; this instruction replaces that reference.
+Keep purchases closed: normal product wording and public registration do not authorize charging or establish a one-/two-dollar itinerary price. The owner generates and copies links personally; do not send invitations or other messages through tools unless explicitly requested. Invitation credentials must not appear in logs, documents or persisted plaintext. No further app-reference question is needed; this instruction replaces that reference.
 
 ## Standing owner instruction — fix causes, minimize costs, preserve useful alerts
 

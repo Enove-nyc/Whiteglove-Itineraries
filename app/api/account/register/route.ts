@@ -12,10 +12,7 @@ const headers = { "Cache-Control": "private, no-store" };
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "That request did not come from this site." }, { status: 403, headers });
   const body = await request.json().catch(() => null) as { email?: unknown; password?: unknown; name?: unknown; phone?: unknown; invitationToken?: unknown } | null;
-  if (typeof body?.invitationToken !== "string" || !invitationId(body.invitationToken)) {
-    return NextResponse.json({ error: "New accounts require an invitation link from White Glove." }, { status: 403, headers });
-  }
-  if (typeof body.email !== "string" || typeof body.password !== "string" || !body.email || !body.password) {
+  if (typeof body?.email !== "string" || typeof body.password !== "string" || !body.email || !body.password) {
     return NextResponse.json({ error: "Enter your email address or phone number, and a password." }, { status: 400, headers });
   }
   const identity = normalizeIdentity(body.email);
@@ -24,16 +21,24 @@ export async function POST(request: NextRequest) {
     const gate = await rateLimit(key, { limit: 5, windowSeconds: 15 * 60 });
     if (!gate.ok) return NextResponse.json({ error: tooManyMessage(gate.retryAfter) }, { status: 429, headers: { ...headers, "Retry-After": String(gate.retryAfter) } });
   }
-  try {
-    const invitation = await inspectAccountInvitation(body.invitationToken);
-    if (!invitation || invitation.identity !== identity.value) return NextResponse.json({ error: "This invitation is not available for those details." }, { status: 403, headers });
-  } catch {
-    return NextResponse.json({ error: "Account registration is temporarily unavailable. Please try again." }, { status: 503, headers });
+  const token = body.invitationToken;
+  if (token !== undefined) {
+    if (typeof token !== "string" || !invitationId(token)) {
+      return NextResponse.json({ error: "This invitation is not available." }, { status: 403, headers });
+    }
+    try {
+      const invitation = await inspectAccountInvitation(token);
+      if (!invitation || invitation.identity !== identity.value) {
+        return NextResponse.json({ error: "This invitation is not available for those details." }, { status: 403, headers });
+      }
+    } catch {
+      return NextResponse.json({ error: "Account registration is temporarily unavailable. Please try again." }, { status: 503, headers });
+    }
   }
-  if (identity.kind === "phone" && !smsConfigured()) return NextResponse.json({ error: "Text verification is not configured. Please ask for an email invitation." }, { status: 400, headers });
+  if (identity.kind === "phone" && !smsConfigured()) return NextResponse.json({ error: "Text verification is not configured. Please use an email address." }, { status: 400, headers });
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 200) : undefined;
   const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) || undefined : undefined;
-  const result = await createAccount(identity.value, body.password, name, phone, body.invitationToken);
+  const result = await createAccount(identity.value, body.password, name, phone, token);
   if (!result.ok) {
     const reason = "code" in result ? result.code : undefined;
     return NextResponse.json({ error: result.error }, { status: reason === "unavailable" ? 503 : reason === "invitation" ? 403 : reason === "exists" ? 409 : 400, headers });

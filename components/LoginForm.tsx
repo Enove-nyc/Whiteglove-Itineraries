@@ -155,7 +155,6 @@ export default function LoginForm({
     // unticked terms box returned early and left the submit button disabled
     // forever. These are early returns with just a message — nothing is sent.
     if (mode === "signup") {
-      if (!invitationToken) { setMessage("New accounts require an invitation."); setSaving(false); return; }
       if (!agreed) { setMessage("Please agree to the terms and the privacy policy to create an account."); setSaving(false); return; }
       const problem = passwordProblem(password);
       if (problem) { setMessage(problem); setSaving(false); return; }
@@ -338,7 +337,11 @@ export default function LoginForm({
         </div>
       )}
 
-      {!invitationToken && mode === "login" && <p className="text-sm leading-6 text-stone-700">New accounts are available by invitation.</p>}
+      {!invitationToken && (mode === "login" || mode === "signup") && (
+        <button type="button" disabled={saving} onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>
+          {mode === "login" ? "Create an account" : "Back to log in"}
+        </button>
+      )}
 
       {mode === "signup" && (
         <label className="block text-sm font-semibold text-[var(--navy)]">Your name

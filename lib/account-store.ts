@@ -568,9 +568,18 @@ export async function createAccount(identifier: string, password: string, name?:
       return { ok: false as const, error: "Account registration is temporarily unavailable. Please try again.", code: "unavailable" as const };
     }
   }
-  const saved = await writeJson(accountKey(normalized), record);
-  if (!saved) return { ok: false as const, error: "The account could not be created." };
-  await writeJson(dataKey(normalized), { route: [], favorites: [], updatedAt: new Date().toISOString() } satisfies AccountData);
+  // Initialize the two records together so concurrent signups cannot overwrite
+  // an account or its trip data.
+  const script = "if redis.call('EXISTS', KEYS[1], KEYS[2]) > 0 then return 0 end; redis.call('MSET', KEYS[1], ARGV[1], KEYS[2], ARGV[2]); return 1";
+  const emptyData = { route: [], favorites: [], updatedAt: record.createdAt } satisfies AccountData;
+  const command = ["eval", script, "2", accountKey(normalized), dataKey(normalized), JSON.stringify(record), JSON.stringify(emptyData)];
+  const saved = await redis<number>(command.map(encodeURIComponent).join("/"));
+  if (saved?.result === 0) {
+    return { ok: false as const, error: "An account already exists. Log in to continue.", code: "exists" as const };
+  }
+  if (saved?.result !== 1) {
+    return { ok: false as const, error: "Account registration is temporarily unavailable. Please try again.", code: "unavailable" as const };
+  }
   return { ok: true as const, email: normalized, verificationCode: code };
 }
 
@@ -591,8 +600,8 @@ export async function createAccount(identifier: string, password: string, name?:
  * checking the address is the same evidence the code was asking for and better
  * evidence than a code sitting unread in the same inbox.
  *
- * Google is login-only. New accounts are created through an owner-issued
- * invitation and retain the existing verification and recovery paths.
+ * Google is login-only. New accounts use the registration form and retain
+ * the existing verification and recovery paths.
  */
 export async function signInWithGoogle(input: { email: string; name?: string; googleId: string }) {
   if (!hasAccountStorage()) return { ok: false as const, error: "Connect the private database first." };
@@ -621,8 +630,8 @@ export async function signInWithGoogle(input: { email: string; name?: string; go
     return { ok: true as const, email: normalized, created: false };
   }
 
-  // New accounts require the owner's invitation; OAuth is login-only.
-  return { ok: false as const, error: "New accounts require an invitation. Use your invitation link to create an account, then log in with Google." };
+  // OAuth is login-only.
+  return { ok: false as const, error: "Create and verify an account first, then log in with Google." };
 }
 
 export async function verifyAccount(email: string, password: string) {
