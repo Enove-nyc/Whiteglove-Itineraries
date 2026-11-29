@@ -38,6 +38,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PersonalTravelWallet from "@/components/companion/PersonalTravelWallet";
 import TripGroupChat from "@/components/companion/TripGroupChat";
+import { FamilyTripShell, FamilySchedule, FamilyAccount } from "@/components/companion/FamilyTripShell";
 import {
   COMPANION_DEMO_TRIP,
   COMPANION_KIND,
@@ -947,6 +948,7 @@ function MediaViewer({
 export default function CompanionApp({
   travelerGroupCode,
   travelerInvite = false,
+  accountSignedIn = false,
   syncedAt,
   travelerName,
   tripTimeZone,
@@ -965,6 +967,7 @@ export default function CompanionApp({
   /** A traveler-owned group, with no advisor role. */
   travelerGroupCode?: string;
   travelerInvite?: boolean;
+  accountSignedIn?: boolean;
   syncedAt?: string;
   travelerName?: string;
   tripTimeZone?: string;
@@ -1003,6 +1006,8 @@ export default function CompanionApp({
   const liveChat = chat ?? null;
   const groupCode = travelerGroupCode;
   const groupMode = Boolean(groupCode) || travelerPreview;
+  const familyNavigation = !embedded && !advisorInbox && (travelerInvite || groupMode);
+  const screenScroll = useRef<HTMLDivElement>(null);
   // A client on a per-trip code, as opposed to whoever is signed into the
   // account that owns the trip (an advisor, or a Gold member on their own).
   // Attachments are served only to the owning account (lib/attachments.ts),
@@ -1020,7 +1025,7 @@ export default function CompanionApp({
     // unused on the Trip tab until noticed.
     screen: initialScreen ?? (sharedDraft && advisorInbox ? "messages" : "home"),
     prev: null,
-    selDay: trip.todayIndex,
+    selDay: -1,
     actIdx: 0,
     actDay: trip.todayIndex,
     pick: null,
@@ -1227,6 +1232,8 @@ export default function CompanionApp({
       // A sandboxed webview may refuse pushState — the header ← still works.
     }
   }
+  useEffect(() => { if (screenScroll.current) screenScroll.current.scrollTop = 0; }, [st.screen]);
+
   function go(screen: Screen) {
     if (st.screen === screen) return;
     setSt((s) => ({ ...s, screen, prev: s.screen }));
@@ -1316,7 +1323,7 @@ export default function CompanionApp({
   // follows their real today; once they've picked another day (selDay is no
   // longer the server default) it honours that pick. This opens the app on the
   // right day without a state-syncing effect.
-  const curDay = st.selDay === trip.todayIndex ? todayIdx : st.selDay;
+  const curDay = st.selDay < 0 ? todayIdx : Math.min(st.selDay, days.length - 1);
   // The CompanionTrip type permits a day index out of range (a refresh that
   // shrank the day list), so fall back rather than crash the whole app on
   // `sel.items` — the same guard the activity screen's actDay already carries.
@@ -1324,7 +1331,7 @@ export default function CompanionApp({
   const items = sel.items.map(decorate);
   // Whether the day on screen is the traveler's own today (device clock), which
   // gates the "happening now / next up" follow-along below.
-  const selIsToday = travelerInvite || !deviceToday ? Boolean(sel.today) : sel.date === deviceToday;
+  const selIsToday = !travelerPreview && (travelerInvite || !deviceToday ? Boolean(sel.today) : sel.date === deviceToday);
   const offline = useSyncExternalStore(subscribeOnline, getIsOffline, getIsOfflineServer);
   const followStops: FollowStop[] = items.map((it, i) => ({ id: String(i), name: it.title, arrivalTime: it.time || undefined }));
   const follow = selIsToday ? followAlong({ stops: followStops, nowMinutes }) : null;
@@ -1546,7 +1553,7 @@ export default function CompanionApp({
   const actHasDirections = Boolean(act.place) && act.kind !== "travel";
 
   // ── shared bits of style ────────────────────────────────────────────────
-  const serif = "Georgia,'Times New Roman',serif";
+  const serif = familyNavigation ? "Inter,system-ui,sans-serif" : "Georgia,'Times New Roman',serif";
   const kicker = (color: string): CSSProperties => ({
     font: `600 10.5px/1 Inter,sans-serif`,
     letterSpacing: ".13em",
@@ -1555,6 +1562,18 @@ export default function CompanionApp({
   });
 
   // ── screens ─────────────────────────────────────────────────────────────
+  const rowsByEvent = new Map(trip.walletGroups.flatMap(group => group.rows).map(row => [`${row.stopKind}:${row.id}`, row]));
+  function eventActions(item: CompanionItem) {
+    const event = item.event;
+    const row = event && rowsByEvent.get(`${event.kind}:${event.id}`);
+    const doc = row?.attachments?.find(file => file.kind === "boarding-pass" || file.kind === "ticket");
+    const share = groupCode ?? liveChat?.shareId;
+    const url = doc && (doc.sampleUrl || (share && `/api/trip-file/${encodeURIComponent(share)}?id=${encodeURIComponent(doc.id)}`));
+    const address = event?.kind === "lodging" ? row?.address : item.kind !== "travel" ? item.place : "";
+    if (!address && !url) return null;
+    return <div className="flex flex-wrap gap-3 text-sm">{address && <a className="inline-flex min-h-11 items-center font-semibold" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer">Directions</a>}{doc && url && <WalletDocLink url={url} fileId={travelerInvite ? `${liveChat?.shareId}:${doc.id}` : doc.id} name={doc.name} explicitDownload={travelerInvite} offlineCapable={!doc.sampleUrl} />}</div>;
+  }
+
   const homeScreen = (
     <div style={{ animation: "wgIn .28s ease both" }}>
       <div style={{ position: "relative", margin: "14px 14px 0", height: 196, borderRadius: 20, overflow: "hidden", background: `linear-gradient(150deg, ${NAVY} 0%, #193F46 55%, #193F46 100%)`, color: CREAM }}>
@@ -2389,6 +2408,24 @@ export default function CompanionApp({
   else if (st.screen === "wallet") body = walletScreen;
   else if (st.screen === "profile") body = profileScreen;
   else if (st.screen === "pay") body = payScreen;
+
+  // The traveler-facing application has its own navigation and viewport.
+  // The organizer/advisor and marketing showcase retain their existing layout.
+  if (familyNavigation) {
+    const selectDay = (day: number) => {
+      setSt((state) => ({ ...state, screen: "home", selDay: day, prev: null }));
+    };
+    const schedule = <FamilySchedule title={trip.tripTitle} dates={trip.tripDates} days={days} selected={curDay} today={todayIdx}
+      isToday={selIsToday} items={items} next={nextIdx} current={nowIdx} timeZone={tripTimeZone} finished={trip.tripFinished}
+      preview={travelerPreview} select={selectDay} open={openActivity} actions={eventActions}
+      extras={trip.payment && trip.payment.remainingCents > 0 ? <button type="button" onClick={() => go("pay")} className="min-h-12 w-full rounded-xl border border-slate-200 bg-white font-semibold">View trip balance</button> : null} />;
+    const account = <FamilyAccount name={travelerName} preview={travelerPreview} signedIn={travelerInvite || accountSignedIn}
+      onWallet={() => go("wallet")} onUpdates={() => go("alerts")} />;
+    const familyBody = st.screen === "home" || st.screen === "day" ? schedule : st.screen === "profile" ? account : body;
+    return <><style>{COMPANION_CSS}</style><FamilyTripShell screen={st.screen} title={titles[st.screen]} tripTitle={trip.tripTitle}
+      preview={travelerPreview} offline={offline} unread={unread} updates={unreadAlerts.length > 0} go={go} back={back}
+      scrollRef={screenScroll} hideTabs={composerUp && st.screen === "messages"}> {familyBody}</FamilyTripShell></>;
+  }
 
   // The advisor's Messages tab is a root tab, reached from the bottom pill, and
   // its inbox carries its own back arrow (an open thread → the conversation

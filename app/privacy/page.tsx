@@ -1,3 +1,4 @@
+import AppUtilityHeader from "@/components/companion/AppUtilityHeader";
 import { readWords } from "@/lib/site-words-store";
 import { pageMetadata } from "@/lib/seo";
 import Footer from "@/components/Footer";
@@ -34,7 +35,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export default async function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ searchParams }: { searchParams: Promise<{ app?: string }> }) {
+  const inApp = (await searchParams).app === "1";
   // The owner's published blocks once he has edited this page; the built-in
   // version — still wired to the site words for the contact email — until then.
   const [page, words, brand] = await Promise.all([resolvePage("privacy"), readWords(), currentBrand()]);
@@ -52,11 +54,11 @@ export default async function PrivacyPolicyPage() {
   if (page?.edited) {
     return (
       <main className="min-h-screen bg-[var(--cream)]">
-        <Navbar />
+        {inApp ? <AppUtilityHeader title="Privacy policy" /> : <Navbar />}
         <PageBlocks blocks={page.blocks} />
         {deletionRequest}
         <AppPrivacyNotice />
-        <Footer />
+        {!inApp && <Footer />}
       </main>
     );
   }
@@ -64,7 +66,7 @@ export default async function PrivacyPolicyPage() {
   const siteDomain = BRAND_DOMAIN[brand];
   return (
     <main className="min-h-screen bg-[var(--cream)]">
-      <Navbar />
+      {inApp ? <AppUtilityHeader title="Privacy policy" /> : <Navbar />}
       <section className="wg-page-hero border-b border-[var(--gold-light)] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.26em] text-[var(--gold-ink)]">{siteName}</p>
@@ -139,7 +141,7 @@ export default async function PrivacyPolicyPage() {
       </article>
       {deletionRequest}
       <AppPrivacyNotice />
-      <Footer />
+      {!inApp && <Footer />}
     </main>
   );
 }

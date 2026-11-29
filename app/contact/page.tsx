@@ -1,3 +1,4 @@
+import AppUtilityHeader from "@/components/companion/AppUtilityHeader";
 import Link from "next/link";
 import { readWords } from "@/lib/site-words-store";
 import { pageMetadata } from "@/lib/seo";
@@ -48,9 +49,10 @@ export async function generateMetadata() {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reason?: string; from?: string }>;
+  searchParams: Promise<{ reason?: string; from?: string; app?: string }>;
 }) {
-  const { reason: reasonParam } = await searchParams;
+  const { reason: reasonParam, app } = await searchParams;
+  const inApp = app === "1";
   const [page, words, brand] = await Promise.all([resolvePage("contact"), readWords(), currentBrand()]);
   const reason = readReasonForBrand(reasonParam, brand);
   const reasons = reasonsForBrand(brand);
@@ -58,8 +60,8 @@ export default async function ContactPage({
 
   return (
     <main className="min-h-screen bg-[var(--cream)]">
-      <Navbar />
-      <PageBlocks blocks={page!.blocks} />
+      {inApp ? <AppUtilityHeader title="Contact support" /> : <Navbar />}
+      {inApp ? <h1 className="mx-auto max-w-3xl px-5 pt-6 text-2xl font-bold">How can we help?</h1> : <PageBlocks blocks={page!.blocks} />}
 
       <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-8">
         <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-3xl leading-tight text-[var(--navy)] sm:text-4xl">
@@ -71,7 +73,7 @@ export default async function ContactPage({
             return (
               <li key={entry.value}>
                 <Link
-                  href={`/contact?reason=${entry.value}`}
+                  href={`/contact?reason=${entry.value}${inApp ? "&app=1" : ""}`}
                   aria-current={chosen ? "true" : undefined}
                   scroll={false}
                   className={`flex h-full min-h-11 flex-col justify-center rounded-xl border p-5 transition ${
@@ -116,7 +118,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <Footer />
+      {!inApp && <Footer />}
     </main>
   );
 }

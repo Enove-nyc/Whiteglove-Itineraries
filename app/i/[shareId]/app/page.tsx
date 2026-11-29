@@ -1,5 +1,7 @@
 import { noteShareOpened } from "@/lib/share-open-recorder";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { readSessionEmail, accountCookieName } from "@/lib/account-store";
 import CompanionApp from "@/components/companion/CompanionApp";
 import ClientCodeMemory from "@/components/companion/ClientCodeMemory";
 import { getSharedItineraryByShareId, getTripAlerts } from "@/lib/account-store";
@@ -20,6 +22,7 @@ export const dynamic = "force-dynamic";
 export default async function SharedAppPage({ params }: { params: Promise<{ shareId: string }> }) {
   const { shareId } = await params;
   if (shareId === SAMPLE_TRIP_CODE) return sampleApp();
+  const accountSignedIn = Boolean(readSessionEmail((await cookies()).get(accountCookieName())?.value));
   const shared = await getSharedItineraryByShareId(shareId);
   if (!shared) redirect(`/i/${encodeURIComponent(shareId)}`);
   await noteShareOpened(shareId, shared.ownerEmail);
@@ -31,7 +34,7 @@ export default async function SharedAppPage({ params }: { params: Promise<{ shar
   if (shared.tripId) trip.liveAlerts = await getTripAlerts(shared.ownerEmail, shared.tripId).catch(() => []);
   return <main>
     <ClientCodeMemory path={`/i/${shareId}/app`} />
-    <CompanionApp trip={trip} travelerGroupCode={shareId} personalWalletKey={`trip:${shareId}`} />
+    <CompanionApp trip={trip} accountSignedIn={accountSignedIn} travelerGroupCode={shareId} personalWalletKey={`trip:${shareId}`} />
   </main>;
 }
 
@@ -43,20 +46,12 @@ async function sampleApp() {
     kosher: brand !== "itineraries",
   }).catch(() => null);
   if (!trip) redirect("/sample-itinerary");
+  const outbound = trip.walletGroups.flatMap(group => group.rows).find(row => row.id === "sample-out");
+  if (outbound) outbound.attachments = [{ id: "lake-como-demo-pass", kind: "boarding-pass", name: "Sample boarding pass", bytes: 0, contentType: "image/svg+xml", addedAt: "2026-01-01T00:00:00Z", sampleUrl: "/samples/lake-como-boarding-pass.svg" }];
 
   return (
     <main>
-      {/* Above the app rather than over it: the app below owns every pixel of
-          the screen, so a floating notice would sit on a control. Every one of
-          these screens is a picture of somebody's private trip, and a sample
-          that does not say so invites exactly the wrong reading. */}
-      <div className="border-b border-[var(--gold)]/30 bg-[var(--cream)] px-5 py-2.5 sm:px-8">
-        <p className="mx-auto max-w-5xl text-xs leading-5 text-stone-700">
-          <span className="font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">Sample</span> — a made-up
-          trip, for seeing how the app works. Nothing here is booked.
-        </p>
-      </div>
-      <CompanionApp trip={trip} travelerPreview personalWalletKey="sample:rome" />
+      <CompanionApp trip={trip} travelerPreview />
     </main>
   );
 }

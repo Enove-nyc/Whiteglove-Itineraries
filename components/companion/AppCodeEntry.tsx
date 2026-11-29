@@ -1,52 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { tripAppEntryPath } from "@/lib/trip-app-entry";
 
-/**
- * A traveler's way into the app: the code for their trip.
- *
- * The code is the trip's share token. Entering it opens that one trip as the app
- * at /i/<code>/app — no account, no other trip reachable. An unknown code lands
- * on the shared-trip page's own "not available" notice rather than an error, so
- * this can navigate optimistically without a round-trip to check first.
- */
 export default function AppCodeEntry() {
   const router = useRouter();
   const [code, setCode] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, startNavigation] = useTransition();
+  const [error, setError] = useState(false);
 
   function open(event: React.FormEvent) {
     event.preventDefault();
-    const value = code.trim();
-    if (!value) return;
-    setBusy(true);
-    router.push(`/i/${encodeURIComponent(value)}/app`);
+    const path = tripAppEntryPath(code);
+    setError(!path);
+    if (path) startNavigation(() => router.push(path));
   }
 
   return (
-    <form onSubmit={open} className="flex flex-wrap items-center gap-2">
+    <form onSubmit={open} className="flex flex-col gap-2">
       <label htmlFor="app-code" className="sr-only">
-        Trip code
+        Trip code or link
       </label>
       <input
         id="app-code"
         value={code}
-        onChange={(e) => setCode(e.target.value)}
-        maxLength={128}
+        onChange={(e) => { setCode(e.target.value); setError(false); }}
+        aria-invalid={error || undefined}
+        aria-describedby={error ? "app-code-error" : undefined}
+        maxLength={512}
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}
-        placeholder="Enter your code"
-        className="min-w-0 flex-1 rounded-md border border-[var(--gold-light)] bg-white px-3 py-2.5 text-sm font-semibold tracking-[0.14em] text-[var(--navy)] outline-none focus:border-[var(--gold)]"
+        placeholder="Paste your invitation link or trip code"
+        className="min-h-[52px] w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-[#15204A] outline-none focus:border-[#15204A]"
       />
       <button
         type="submit"
         disabled={busy || !code.trim()}
-        className="inline-flex min-h-11 items-center rounded-md border border-[var(--navy)] bg-[var(--navy)] px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-[var(--gold)] hover:bg-[var(--gold)] disabled:opacity-50"
+        className="flex min-h-[50px] items-center justify-center rounded-xl bg-[#15204A] px-4 text-base font-semibold text-white disabled:opacity-50"
       >
-        {busy ? "Opening…" : "Open my trip"}
+        {busy ? "Opening…" : "Open trip"}
       </button>
+      {error && <p id="app-code-error" role="alert" className="w-full text-sm text-red-800">Enter a trip code or a White Glove invitation link.</p>}
     </form>
   );
 }

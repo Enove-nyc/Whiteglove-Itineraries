@@ -162,6 +162,7 @@ function itemsForDay(day: ItineraryDay, kosher: boolean): CompanionItem[] {
 
   for (const f of day.flightsArriving) {
     items.push({
+      event: { kind: "flight", id: f.id },
       time: f.arriveTime ?? "",
       title: `Land at ${f.to}`,
       place: f.airline ? `${f.airline}${f.flightNo ? " " + f.flightNo : ""}` : "By air",
@@ -177,6 +178,7 @@ function itemsForDay(day: ItineraryDay, kosher: boolean): CompanionItem[] {
         ? `${a.travelIsMeasured ? "" : "≈"}${Math.round(a.travelMinutesFromPrev)} min from the last stop`
         : undefined;
     items.push({
+      event: { kind: "activity", id: a.id },
       time,
       title: a.name,
       place: a.address || a.country || "",
@@ -190,6 +192,7 @@ function itemsForDay(day: ItineraryDay, kosher: boolean): CompanionItem[] {
 
   for (const f of day.flightsDeparting) {
     items.push({
+      event: { kind: "flight", id: f.id },
       time: f.departTime ?? "",
       title: `${f.from} → ${f.to}`,
       // The airline/flight, like an arriving leg — a landing time is not a

@@ -1,3 +1,4 @@
+import AppUtilityHeader from "@/components/companion/AppUtilityHeader";
 import { readWords } from "@/lib/site-words-store";
 import { pageMetadata } from "@/lib/seo";
 import Footer from "@/components/Footer";
@@ -38,7 +39,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export default async function TermsOfUsePage() {
+export default async function TermsOfUsePage({ searchParams }: { searchParams: Promise<{ app?: string }> }) {
+  const inApp = (await searchParams).app === "1";
   // Once the owner has published an edit in /admin/pages, the page is his
   // blocks. Until then it is the built-in version below, still wired to the
   // site words for the contact email and the affiliate disclosure.
@@ -46,9 +48,9 @@ export default async function TermsOfUsePage() {
   if (page?.edited) {
     return (
       <main className="min-h-screen bg-[var(--cream)]">
-        <Navbar />
+        {inApp ? <AppUtilityHeader title="Terms of use" /> : <Navbar />}
         <PageBlocks blocks={page.blocks} />
-        <Footer />
+        {!inApp && <Footer />}
       </main>
     );
   }
@@ -60,7 +62,7 @@ export default async function TermsOfUsePage() {
   const siteDomain = BRAND_DOMAIN[brand];
   return (
     <main className="min-h-screen bg-[var(--cream)]">
-      <Navbar />
+      {inApp ? <AppUtilityHeader title="Terms of use" /> : <Navbar />}
       <section className="wg-page-hero border-b border-[var(--gold-light)] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.26em] text-[var(--gold-ink)]">{siteName}</p>
@@ -159,7 +161,7 @@ export default async function TermsOfUsePage() {
           </p>
         </Section>
       </article>
-      <Footer />
+      {!inApp && <Footer />}
     </main>
   );
 }
