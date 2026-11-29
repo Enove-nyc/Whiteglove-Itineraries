@@ -79,7 +79,7 @@ export function FamilySchedule({ title, dates, days, selected, today, isToday, i
       </div>
     </section>
     <section aria-label="Daily itinerary">
-      <div className="mb-3"><h2 className="text-lg font-bold">{isToday ? "Today · " : ""}{day.name}</h2><p className="mt-1 text-sm text-slate-600">Day {selected + 1} of {days.length}{timeZone ? " · " + timeZone.replaceAll("_", " ") : ""}</p></div>
+      <div className="mb-3 flex items-center justify-between gap-2"><div><h2 className="text-lg font-bold">{isToday ? "Today · " : ""}{day.name}</h2><p className="mt-1 text-sm text-slate-600">Day {selected + 1} of {days.length}{timeZone ? " · " + timeZone.replaceAll("_", " ") : ""}</p></div><div className="flex shrink-0 gap-1"><button type="button" aria-label="Previous day" disabled={selected===0} onClick={()=>select(selected-1)} className="grid size-11 place-items-center rounded-xl border border-slate-200 bg-white text-xl disabled:opacity-40">‹</button><button type="button" aria-label="Next day" disabled={selected===days.length-1} onClick={()=>select(selected+1)} className="grid size-11 place-items-center rounded-xl border border-slate-200 bg-white text-xl disabled:opacity-40">›</button></div></div>
       {day.guideNote && <p className="mb-3 rounded-xl border border-slate-200 bg-white p-3 text-sm leading-relaxed">{day.guideNote}</p>}
       {day.shabbosNote && <p className="mb-3 rounded-xl border border-slate-200 bg-white p-3 text-sm leading-relaxed">{day.shabbosNote}</p>}
       <div className="space-y-2">
@@ -89,14 +89,14 @@ export function FamilySchedule({ title, dates, days, selected, today, isToday, i
           const status = isToday && i === current ? "Happening now" : isToday && i === next ? "Next up" : "";
           const links = actions(item);
           return <article key={item.event?.id ?? i} className={`overflow-hidden rounded-xl border bg-white ${status ? "border-[#C6A15B]" : "border-slate-200"}`}>
-            <button type="button" onClick={() => open(selected, i)} className="flex min-h-[76px] w-full items-start gap-3 p-3 text-left hover:bg-slate-50">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#edf0f7]"><Icon name={eventIcon(item)} className="size-5" /></span>
+            <button type="button" onClick={() => open(selected, i)} className="flex min-h-[86px] w-full items-start gap-3 p-3.5 text-left hover:bg-slate-50">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#edf0f7]"><Icon name={eventIcon(item)} className="size-5" /></span>
               <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-600">{item.time || "Anytime"}{status && <span className="rounded-full bg-[#f6eddb] px-2 py-0.5 text-[#6B4A1C]">{status}</span>}</span>
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-slate-600">{item.time || "Anytime"}{status && <span className="rounded-full bg-[#f6eddb] px-2 py-0.5 text-[#6B4A1C]">{status}</span>}</span>
                 <span className="mt-1 block text-[15px] font-bold leading-snug">{item.title}</span>{item.place && <span className="mt-1 block text-sm leading-snug text-slate-600">{item.place}</span>}
               </span><span aria-hidden="true" className="self-center text-xl text-slate-500">›</span>
             </button>
-            {links && <div className="border-t border-slate-100 px-3">{links}</div>}
+            {links && <div className="border-t border-slate-100 px-4 py-1.5">{links}</div>}
           </article>;
         })}
         {!items.length && <p className="rounded-xl bg-white p-5 text-sm text-slate-600">Nothing scheduled for this day.</p>}

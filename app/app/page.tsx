@@ -1,3 +1,4 @@
+import { tripBarDates } from "@/lib/trip-bar";
 import { SAMPLE_TRIP_CODE } from "@/data/sample-itinerary";
 import { Icon } from "@/components/icons/Icon";
 import { AppSignOut } from "@/components/companion/FamilyTripShell";
@@ -42,9 +43,9 @@ export default async function AppPage({ searchParams }: { searchParams: Promise<
       </header>
       {remembered && !rememberedTrip && <ClientCodeMemory path={null} />}
       <div className="mx-auto max-w-lg space-y-5 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6">
-        <div>
+        <div className={account ? "" : "rounded-2xl bg-[#15204A] p-5 text-white"}>
           <h1 className="text-3xl font-bold tracking-tight">{account ? "Your trips" : "Welcome"}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">{account ? "Choose a trip to see your schedule, family chat and tickets." : "Your itinerary, family chat and tickets, together in one place."}</p>
+          <p className={account ? "mt-2 text-sm leading-relaxed text-slate-600" : "mt-2 text-sm leading-relaxed text-white/85"}>{account ? "Choose a trip to see your schedule, family chat and tickets." : "Your itinerary, family chat and tickets, together in one place."}</p>{!account && <div className="mt-4 grid grid-cols-3 gap-2">{([{name:"Itinerary",icon:"list"},{name:"Family chat",icon:"chat"},{name:"Tickets",icon:"wallet"}] as const).map(item=><div key={item.name} className="flex flex-col items-center gap-2 rounded-xl bg-white/10 p-3 text-center text-xs font-semibold"><Icon name={item.icon} className="size-6 text-[#e8c985]"/>{item.name}</div>)}</div>}
         </div>
         {!account && <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
           <h2 className="text-lg font-bold">Find your trips</h2>
@@ -55,7 +56,7 @@ export default async function AppPage({ searchParams }: { searchParams: Promise<
           <h2 id="invited-trips" className="mb-2 text-sm font-bold text-slate-600">Shared with you</h2>
           <ul className="space-y-2">{invites.map(({ shareId, title }) => <li key={shareId}><Link href={`/t/${encodeURIComponent(shareId)}/app`} prefetch={false} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-slate-200 bg-white p-3"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e9edf7]"><Icon name="suitcase" className="size-5" /></span><span className="min-w-0 flex-1 font-semibold">{title}</span><span aria-hidden="true" className="text-xl text-slate-500">›</span></Link></li>)}</ul>
         </section>}
-        {account && trips.length > 0 && <section aria-label="Saved trips"><h2 className="mb-2 text-sm font-bold text-slate-600">Created by you</h2><ul className="space-y-2">{trips.map(trip => <li key={trip.id} className="rounded-xl border border-slate-200 bg-white p-4"><h3 className="font-semibold">{trip.name}</h3><TripCompanionCode tripId={trip.id} openDirectly /></li>)}</ul></section>}
+        {account && trips.length > 0 && <section aria-label="Saved trips"><h2 className="mb-2 text-sm font-bold text-slate-600">Created by you</h2><ul className="space-y-2">{trips.map(trip => <li key={trip.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex items-center gap-3"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e9edf7]"><Icon name="suitcase" className="size-5"/></span><div className="min-w-0"><h3 className="font-semibold">{trip.name}</h3>{trip.startDate && <p className="mt-1 text-xs text-slate-600">{tripBarDates({startDate:trip.startDate,endDate:trip.endDate})}</p>}</div></div><TripCompanionCode tripId={trip.id} openDirectly /></li>)}</ul></section>}
         {account && !trips.length && !invites.length && <section className="rounded-xl border border-slate-200 bg-white p-4"><h2 className="font-semibold">No trips yet</h2><p className="mt-1 text-sm text-slate-600">Open an invitation below, or build a trip on the White Glove website.</p><Link href="/itinerary" className="mt-2 inline-flex min-h-11 items-center font-semibold">Start an itinerary ›</Link></section>}
         <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
           <h2 className="text-lg font-bold">Have an invitation?</h2>
