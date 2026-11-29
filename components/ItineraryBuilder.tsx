@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon, type IconName } from "@/components/icons/Icon";
 import { tripBarDates } from "@/lib/trip-bar";
 import { useBookingLink } from "@/components/BookingLinkProvider";
 import { bookingHref } from "@/lib/booking-access";
@@ -529,7 +530,12 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
   }
 
   return (
-    <div className="space-y-5">
+    <div className={itineraries && hasDates ? "grid items-start gap-5 lg:grid-cols-[200px_minmax(0,1fr)]" : ""}>
+    {itineraries && hasDates && <nav aria-label="Trip workspace" className="flex gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible lg:p-3">
+      {([{ id: "trip-details", label: "Trip details", icon: "pencil" }, { id: "trip-bookings", label: "Add bookings", icon: "plane" }, { id: "trip-schedule", label: "Daily schedule", icon: "list" }, { id: "trip-travelers", label: "Travelers & sharing", icon: "account" }] as { id:string; label:string; icon:IconName }[]).map(item => <button key={item.id} type="button" onClick={() => { const el = document.getElementById(item.id); if (el instanceof HTMLDetailsElement) el.open = true; el?.scrollIntoView({behavior:"smooth",block:"start"}); }} className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-[var(--navy)] hover:bg-slate-100"><Icon name={item.icon} className="size-5 shrink-0"/>{item.label}</button>)}
+      <Link href="/itinerary/print" target="_blank" className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-semibold hover:bg-slate-100"><Icon name="paperclip" className="size-5"/>Print / PDF</Link>
+    </nav>}
+    <div className="min-w-0 space-y-5">
       {/* Back to the index — the planner is a CRM now, one itinerary at a time.
           Always here in edit mode: even with a single itinerary it is the way
           to the list, where a new one is started and the others are managed. */}
@@ -636,7 +642,7 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
             top of this page for months. Behind a disclosure they are one line
             until somebody wants them; the summary carries the trip's name and
             dates so the page still says which trip this is with it shut. */}
-        <details id="trip-details" open={!hasDates || undefined} className="group -mx-1 rounded-xl px-1">
+        <details id="trip-details" open={!hasDates || undefined} className="group -mx-1 scroll-mt-28 rounded-xl px-1">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 marker:content-none">
             <span className="text-sm font-semibold text-[var(--navy)]">
               {itin.title?.trim() || "This trip"}
@@ -684,7 +690,7 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
   
           </div>
         </details>
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--gold-light)] pt-4">
+        <div id="trip-bookings" className="mt-5 flex scroll-mt-28 flex-wrap items-center gap-2 border-t border-[var(--gold-light)] pt-4">
           <span className={`${caption} mr-1`}>Add to trip</span>
           <button type="button" onClick={() => { setEditingFlightId(null); setTab(tab === "flight" ? null : "flight"); }} className={toolbarButton(nextSetup === "flights")}>Flight</button>
           <button type="button" onClick={() => { setEditingLodgingId(null); setTab(tab === "hotel" ? null : "hotel"); }} className={toolbarButton(nextSetup === "stay")}>Hotel</button>
@@ -733,7 +739,7 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
       {/* Analysis + day-by-day */}
       {loaded && days.length > 0 && (
         <>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-[var(--gold-light)] bg-[var(--cream-deep)] px-4 py-3">
+          <div id="trip-schedule" className="flex scroll-mt-28 flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
             <Stat label="Nights" value={summary.nights} />
             <Stat label="Missing lodging" value={summary.nightsWithoutLodging} warn={summary.nightsWithoutLodging > 0} />
             <Stat label="Open days" value={summary.emptyDays} />
@@ -857,7 +863,7 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
 
       {hasDates && (
       <div className="grid gap-3 md:grid-cols-2">
-        <details id="trip-travelers" className="group rounded-xl border border-[var(--gold-light)] bg-[#FAF8F3]">
+        <details id="trip-travelers" className="group scroll-mt-28 rounded-xl border border-[var(--gold-light)] bg-[#FAF8F3]">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 marker:content-none">
             <span className="text-sm font-semibold text-[var(--navy)]">Travelers <span className="font-normal text-stone-400">({travelersOf(itin).length})</span></span>
             <span aria-hidden="true" className="text-lg text-[var(--gold-ink)] transition-transform group-open:rotate-180">⌄</span>
@@ -948,7 +954,7 @@ export default function ItineraryBuilder({ crossings = [], today: serverToday = 
           onAnswered={answerOffer}
         />
       )}
-    </div>
+    </div></div>
   );
 }
 

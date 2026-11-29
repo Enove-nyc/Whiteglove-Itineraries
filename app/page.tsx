@@ -119,7 +119,7 @@ export default async function Home() {
     const who = account?.email || readSessionEmail(cookie) || "";
     if (who) {
       const plan = await getPlan(who).catch(() => "free" as const);
-      redirect(mayServeCompanionClients(plan) ? "/advisor" : "/app");
+      redirect(mayServeCompanionClients(plan) ? "/advisor" : "/itinerary");
     }
     return (
       <>
