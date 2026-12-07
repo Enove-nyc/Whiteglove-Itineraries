@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wg_navy">#15204A</color>
+    <color name="wg_navy_mid">#1F2E5C</color>
+    <color name="wg_brass">#C6A15B</color>
+    <color name="wg_cream">#F7F4EE</color>
+    <color name="colorPrimary">#1F2E5C</color>
+    <color name="colorPrimaryDark">#15204A</color>
+    <color name="colorAccent">#C6A15B</color>
+</resources>
