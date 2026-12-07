@@ -3,11 +3,12 @@
 # Release signing uses the existing WG_ITIN_* repository secrets when present;
 # otherwise only the debug APK is built.
 #
-# native/2.0 branch note: the native app source (local commit 08713df) is carried
-# on this branch as compressed transport parts under native-2.0-transport/,
-# (transport format chosen so the source can be pushed as plain text). The "Restore"
-# step below rebuilds native-app/ byte-for-byte and checks every file against
-# the git blob hashes of 08713df (native-2.0-transport/expected-files.tsv).
+# native/2.0 branch note: the native app source is carried on this branch as
+# compressed transport parts under native-2.0-transport/ (transport format chosen
+# so the source can be pushed as plain text). The "Restore" step below rebuilds
+# native-app/ byte-for-byte and checks every file against the git blob hashes in
+# native-2.0-transport/expected-files.tsv (2.0.1 = local commit e7b0a7a, the exact
+# source of the 2.0.1 debug APK e8adb042...71ac6 that passed Test Lab).
 # The signed release AAB is built on pushes to native/** as well as on
 # workflow_dispatch. Nothing in this workflow publishes to Google Play.
 name: native-itineraries-rn
@@ -45,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Restore native-app source (08713df) from transport parts
+      - name: Restore native-app source from transport parts
         if: ${{ hashFiles('native-2.0-transport/source-text.part*') != '' }}
         working-directory: .
         run: |
@@ -59,7 +60,7 @@ jobs:
           # Icon/splash images: regenerated from the brand mark already in this repo (public/logo-hand-navy.png)
           python3 -m pip install --quiet --disable-pip-version-check pillow
           ( cd native-app && sed 's#/workspace/wgi/brand-assets/logo-hand-navy.png#../public/logo-hand-navy.png#' scripts/make_assets.py | python3 - )
-          echo "Checking restored files against git blob hashes of 08713df"
+          echo "Checking restored files against expected git blob hashes"
           fail=0; n=0
           while IFS=$'\t' read -r sha path; do
             [ -z "$sha" ] && continue
@@ -71,7 +72,7 @@ jobs:
           echo "checked=$n files_present=$count"
           [ "$fail" = 0 ] || exit 1
           [ "$count" = "$n" ] || { echo "Unexpected extra files"; exit 1; }
-          echo "All $n files match 08713df"
+          echo "All $n files match the expected source"
 
       - uses: actions/setup-node@v4
         with:
@@ -146,7 +147,7 @@ jobs:
           CERT=$(keytool -printcert -jarfile "$AAB" | awk -F': ' '/SHA256:/{gsub(":","",$2); print tolower($2); exit}')
           echo "signing cert SHA-256: $CERT"
           echo "expected 1.0.x upload cert: $EXPECTED_UPLOAD_CERT_SHA256"
-          if [ "$CERT" = "$EXPECTED_UPLOAD_CERT_SHA256" ]; then echo "CERT MATCH: yes"; else echo "CERT MATCH: NO"; fi
+          if [ "$CERT" = "$EXPECTED_UPLOAD_CERT_SHA256" ]; then echo "CERT MATCH: yes"; else echo "::error::CERT MATCH: NO (signing cert differs from the 1.0.x upload cert)"; exit 1; fi
           echo "--- bundle contents ---"
           unzip -l "$AAB" | grep -Ei 'bundle|hbc' || echo "no bundle entry found"
           echo "--- manifest ---"
@@ -156,7 +157,20 @@ jobs:
           grep -o 'package="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
-          if grep -q 'SYSTEM_ALERT_WINDOW' /tmp/manifest.xml; then echo "SYSTEM_ALERT_WINDOW: PRESENT"; else echo "SYSTEM_ALERT_WINDOW: absent"; fi
+          echo "--- permission check (release manifest) ---"
+          bad=0
+          for P in USE_BIOMETRIC USE_FINGERPRINT SYSTEM_ALERT_WINDOW ACCESS_LOCAL_NETWORK; do
+            if grep -q "android[.]permission[.]${P}\"" /tmp/manifest.xml; then
+              echo "::error::${P} is PRESENT in the release manifest"
+              bad=1
+            else
+              echo "${P}: absent"
+            fi
+          done
+          echo "--- package / version check ---"
+          if grep -q 'package="com.whitegloveitineraries.family"' /tmp/manifest.xml; then echo "package com.whitegloveitineraries.family: ok"; else echo "::error::unexpected package"; bad=1; fi
+          [ "$bad" = 0 ] || { echo "Release AAB verification FAILED"; exit 1; }
+          echo "Release AAB verification passed (permissions, package)"
 
       - name: Upload release AAB
         if: ${{ env.WANT_RELEASE == 'true' && hashFiles('native-app/android/app/build/outputs/bundle/release/*.aab') != '' }}
