@@ -7,7 +7,7 @@
     "androidScheme": "https"
   },
   "android": {
-    "backgroundColor": "#14213d",
+    "backgroundColor": "#15204A",
     "minWebViewVersion": 111
   }
 }
