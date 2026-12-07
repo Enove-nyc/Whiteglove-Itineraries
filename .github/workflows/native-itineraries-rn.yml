@@ -1,0 +1,167 @@
+# Builds the React Native (Expo) companion app on FREE GitHub-hosted runners.
+# No EAS, no paid services: expo prebuild generates android/, Gradle builds it.
+# Release signing uses the existing WG_ITIN_* repository secrets when present;
+# otherwise only the debug APK is built.
+#
+# native/2.0 branch note: the native app source (local commit 08713df) is carried
+# on this branch as compressed transport parts under native-2.0-transport/,
+# (transport format chosen so the source can be pushed as plain text). The "Restore"
+# step below rebuilds native-app/ byte-for-byte and checks every file against
+# the git blob hashes of 08713df (native-2.0-transport/expected-files.tsv).
+# The signed release AAB is built on pushes to native/** as well as on
+# workflow_dispatch. Nothing in this workflow publishes to Google Play.
+name: native-itineraries-rn
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "native/**"
+    paths:
+      - "native-app/**"
+      - "native-2.0-transport/**"
+      - ".github/workflows/native-itineraries-rn.yml"
+  pull_request:
+    paths:
+      - "native-app/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-itineraries-rn-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_KEY: ${{ secrets.WG_ITIN_KEYSTORE_BASE64 != '' }}
+      WANT_RELEASE: ${{ (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/native/'))) && 'true' || 'false' }}
+    defaults:
+      run:
+        working-directory: native-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore native-app source (08713df) from transport parts
+        if: ${{ hashFiles('native-2.0-transport/source-text.part*') != '' }}
+        working-directory: .
+        run: |
+          set -euo pipefail
+          T=native-2.0-transport
+          rm -rf native-app /tmp/src && mkdir -p /tmp/src
+          cat "$T"/source-text.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" | tar -x -C /tmp/src
+          mv /tmp/src/src native-app
+          cat "$T"/font-regular.part*  | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/fonts/Gelasio-Regular.ttf
+          cat "$T"/font-semibold.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/fonts/Gelasio-SemiBold.ttf
+          # Icon/splash images: regenerated from the brand mark already in this repo (public/logo-hand-navy.png)
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          ( cd native-app && sed 's#/workspace/wgi/brand-assets/logo-hand-navy.png#../public/logo-hand-navy.png#' scripts/make_assets.py | python3 - )
+          echo "Checking restored files against git blob hashes of 08713df"
+          fail=0; n=0
+          while IFS=$'\t' read -r sha path; do
+            [ -z "$sha" ] && continue
+            got=$(git hash-object "native-app/$path")
+            n=$((n+1))
+            if [ "$got" != "$sha" ]; then echo "MISMATCH $path expected $sha got $got"; fail=1; fi
+          done < "$T/expected-files.tsv"
+          count=$(cd native-app && find . -type f | wc -l)
+          echo "checked=$n files_present=$count"
+          [ "$fail" = 0 ] || exit 1
+          [ "$count" = "$n" ] || { echo "Unexpected extra files"; exit 1; }
+          echo "All $n files match 08713df"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: native-app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck and unit tests
+        run: |
+          npm run typecheck
+          npm test -- --ci
+
+      - name: Generate android/ (Continuous Native Generation)
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build debug APK
+        working-directory: native-app/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wgi-native-debug-apk
+          path: native-app/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      - name: Release build (only when signing secrets exist)
+        if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
+        env:
+          WG_ITIN_KEYSTORE_BASE64: ${{ secrets.WG_ITIN_KEYSTORE_BASE64 }}
+          WG_ITIN_KEYSTORE_PASSWORD: ${{ secrets.WG_ITIN_KEYSTORE_PASSWORD }}
+          WG_ITIN_KEY_ALIAS: ${{ secrets.WG_ITIN_KEY_ALIAS }}
+          WG_ITIN_KEY_PASSWORD: ${{ secrets.WG_ITIN_KEY_PASSWORD }}
+        working-directory: native-app/android
+        run: |
+          echo "$WG_ITIN_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          ./gradlew bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore" \
+            -Pandroid.injected.signing.store.password="$WG_ITIN_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$WG_ITIN_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$WG_ITIN_KEY_PASSWORD"
+          rm -f "$RUNNER_TEMP/upload.keystore"
+
+      - name: Signing secrets missing
+        if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY != 'true' }}
+        run: echo "::error::WG_ITIN_KEYSTORE_BASE64 is not available to this workflow on this branch; no signed release AAB was built."
+
+      - name: Verify release AAB (package, version, permissions, JS bundle, signing cert)
+        if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
+        working-directory: .
+        env:
+          EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
+        run: |
+          set -euo pipefail
+          AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
+          echo "AAB: $AAB"
+          sha256sum "$AAB"
+          echo "--- jarsigner ---"
+          jarsigner -verify "$AAB" && echo "jarsigner: verified" || echo "jarsigner: NOT verified"
+          echo "--- signing certificate ---"
+          keytool -printcert -jarfile "$AAB" | sed -n '1,20p'
+          CERT=$(keytool -printcert -jarfile "$AAB" | awk -F': ' '/SHA256:/{gsub(":","",$2); print tolower($2); exit}')
+          echo "signing cert SHA-256: $CERT"
+          echo "expected 1.0.x upload cert: $EXPECTED_UPLOAD_CERT_SHA256"
+          if [ "$CERT" = "$EXPECTED_UPLOAD_CERT_SHA256" ]; then echo "CERT MATCH: yes"; else echo "CERT MATCH: NO"; fi
+          echo "--- bundle contents ---"
+          unzip -l "$AAB" | grep -Ei 'bundle|hbc' || echo "no bundle entry found"
+          echo "--- manifest ---"
+          curl -sSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar /tmp/bundletool.jar dump manifest --bundle "$AAB" > /tmp/manifest.xml
+          cat /tmp/manifest.xml
+          grep -o 'package="[^"]*"' /tmp/manifest.xml | head -1
+          grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
+          grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
+          if grep -q 'SYSTEM_ALERT_WINDOW' /tmp/manifest.xml; then echo "SYSTEM_ALERT_WINDOW: PRESENT"; else echo "SYSTEM_ALERT_WINDOW: absent"; fi
+
+      - name: Upload release AAB
+        if: ${{ env.WANT_RELEASE == 'true' && hashFiles('native-app/android/app/build/outputs/bundle/release/*.aab') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wgi-native-release-aab
+          path: native-app/android/app/build/outputs/bundle/release/*.aab
+          retention-days: 14
