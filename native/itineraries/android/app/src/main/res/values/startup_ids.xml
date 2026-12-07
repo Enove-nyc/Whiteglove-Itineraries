@@ -5,4 +5,5 @@
     <item name="startup_retry" type="id" />
     <item name="startup_update" type="id" />
     <item name="startup_website" type="id" />
+    <item name="beta_badge" type="id" />
 </resources>
