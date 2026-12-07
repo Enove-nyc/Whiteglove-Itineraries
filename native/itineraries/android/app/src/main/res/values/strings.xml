@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">White Glove Itineraries</string>
     <string name="title_activity_main">White Glove Itineraries</string>
+    <string name="beta_badge" translatable="false">BETA</string>
+    <string name="webview_user_agent_token" translatable="false">WhiteGloveItineraries/1.0.2 (family; beta)</string>
     <string name="package_name">com.whitegloveitineraries.family</string>
     <string name="custom_url_scheme">com.whitegloveitineraries.family</string>
 </resources>

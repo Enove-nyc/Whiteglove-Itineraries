@@ -1,8 +1,24 @@
 # Native itineraries changelog
 
-## Unreleased — brand polish (local, not versioned for Play)
+## 1.0.2 — open testing shell (versionCode 3)
 
-Visual-only update on `app/brand-polish`. **versionCode stays 2 / versionName 1.0.1.** A Play upload would need a new versionCode (3) and a bump such as 1.0.2; this change does not bump them.
+`app/beta-1.0.2`, based on `app/brand-polish`. **versionCode 3 / versionName 1.0.2.** This is not a Play upload, and it does not merge into `codex/family-trip-play-store`.
+
+### Beta badge
+- Small native BETA pill on the WebView: navy `#15204A` text, cream `#F7F4EE` fill, brass `#C6A15B` outline, system sans.
+- Drawn in the top-start safe-area padding (the header's top padding, plus any start-side cutout inset) so it does not cover the back button, the alerts control, or the tab bar.
+- Does not take touches; they pass through to the WebView.
+- Launcher name stays "White Glove Itineraries".
+- WebView user agent appends `WhiteGloveItineraries/1.0.2 (family; beta)`.
+
+### Permissions (BUG-014)
+- Removed `CAMERA` and `MODIFY_AUDIO_SETTINGS`, and the unused camera hardware feature. Camera is unused; wallet photos use the system file picker.
+- `RECORD_AUDIO` stays in the manifest. It is not requested at launch. The shell asks for it only when the page calls `getUserMedia({ audio: true })` for a trip-chat voice note, and only audio capture is granted.
+- Location permissions stay in the manifest and are still requested only when the page calls `navigator.geolocation`. They are not requested at launch.
+
+## Brand polish (1.0.1, versionCode 2)
+
+Visual-only update on `app/brand-polish`. That change left **versionCode 2 / versionName 1.0.1**. The 1.0.2 section above is the later version bump.
 
 ### Icons
 - Adaptive icon background is brand brass `#C6A15B` (was `#B78A4A`).

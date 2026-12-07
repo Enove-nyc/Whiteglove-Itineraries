@@ -23,6 +23,16 @@ public class StartupStateTest {
         assertEquals(StartupState.Status.READY, state.status);
         assertFalse(state.timedOut(second));
     }
+    @Test public void betaPillStaysInTheHeaderPaddingAboveTheControls() {
+        int padding = 18;
+        int pill = 12;
+        int top = BetaBadge.topMarginPx(pill, padding);
+        assertEquals(3, top);
+        assertTrue(top + pill < padding);
+        assertEquals(0, BetaBadge.topMarginPx(padding, padding));
+        assertEquals(8, BetaBadge.startMarginPx(0, 8));
+        assertEquals(28, BetaBadge.startMarginPx(20, 8));
+    }
     @Test public void aLateOldPageCannotHideAnErrorOrNewNavigation() {
         StartupState state = new StartupState();
         int first = state.begin();

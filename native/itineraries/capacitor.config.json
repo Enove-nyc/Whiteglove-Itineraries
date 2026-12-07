@@ -8,6 +8,7 @@
   },
   "android": {
     "backgroundColor": "#15204A",
-    "minWebViewVersion": 111
+    "minWebViewVersion": 111,
+    "appendUserAgent": "WhiteGloveItineraries/1.0.2 (family; beta)"
   }
 }
