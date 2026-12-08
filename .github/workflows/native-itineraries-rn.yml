@@ -95,6 +95,21 @@ jobs:
           npm run typecheck
           npm test -- --ci
 
+      - name: Firebase config for push (optional; the build works without it)
+        # GOOGLE_SERVICES_JSON_B64 is the base64 of google-services.json (project white-glove-itineraries). It is a repo
+        # SECRET set by the owner, never committed. Without it the app still builds and runs; push shows "Notifications
+        # aren't set up yet" (app.config.js applies the Google Services plugin only when the file exists).
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 -d > google-services.json
+            if grep -q '"package_name": "com.whitegloveitineraries.family"' google-services.json; then echo "google-services.json: decoded, package matches (push ON)"
+            else echo "::error::google-services.json is for another package"; rm -f google-services.json; exit 1; fi
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON_B64 is not set: building WITHOUT push (Settings will say 'Notifications aren't set up yet')"
+          fi
+
       - name: Generate android/ (Continuous Native Generation)
         run: npx expo prebuild --platform android --no-install
 
@@ -130,7 +145,7 @@ jobs:
         if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY != 'true' }}
         run: echo "::error::WG_ITIN_KEYSTORE_BASE64 is not available to this workflow on this branch; no signed release AAB was built."
 
-      - name: Verify release AAB (package, version, permissions, JS bundle, signing cert)
+      - name: Verify release AAB (package, version, exact permission allowlist, JS bundle, signing cert)
         if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
         working-directory: .
         env:
@@ -157,15 +172,31 @@ jobs:
           grep -o 'package="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
-          echo "--- permission check (release manifest) ---"
+          grep -q 'android:versionCode="105"' /tmp/manifest.xml && grep -q 'android:versionName="2.0.3"' /tmp/manifest.xml || { echo "::error::expected versionCode 105 / versionName 2.0.3"; exit 1; }
+          echo "--- permission check (release manifest): EXACT allowlist, 2.0.3 ---"
+          # Allowed: INTERNET, VIBRATE, ACCESS_FINE_LOCATION + ACCESS_COARSE_LOCATION (precise, approved by Avraham 2026-12-08 8:14 AM; foreground only)
+          # and AndroidX's signature-level DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, plus ACCESS_NETWORK_STATE and
+          # ACCESS_WIFI_STATE (normal, install-time; added by the MapLibre SDK, which checks connectivity). Anything else fails,
+          # Chat media: CAMERA (asked only on "Take a photo"; expo-image-picker requires it for the camera),
+          # RECORD_AUDIO (asked only on the mic). MODIFY_AUDIO_SETTINGS (expo-audio's library manifest) is blocked in app.json since 2.0.3 / 105,
+          # so it is NOT allowed here: if it reappears the build fails.
+          # Everything else fails, including ACCESS_BACKGROUND_LOCATION, storage/media, NFC, calendar,
+          # and any foreground service. Push (Firebase Cloud Messaging) adds POST_NOTIFICATIONS (Android 13+, asked in context:
+          # chat card or Settings switch, never at launch), WAKE_LOCK and the FCM receive permission (com.google.android.c2dm.permission.RECEIVE).
+          # RECEIVE_BOOT_COMPLETED stays blocked in app.json (no rescheduled alarms; nothing needs it).
           bad=0
-          for P in USE_BIOMETRIC USE_FINGERPRINT SYSTEM_ALERT_WINDOW ACCESS_LOCAL_NETWORK; do
-            if grep -q "android[.]permission[.]${P}\"" /tmp/manifest.xml; then
-              echo "::error::${P} is PRESENT in the release manifest"
-              bad=1
-            else
-              echo "${P}: absent"
-            fi
+          ALLOWED="android.permission.INTERNET android.permission.VIBRATE android.permission.ACCESS_COARSE_LOCATION android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_NETWORK_STATE android.permission.ACCESS_WIFI_STATE android.permission.CAMERA android.permission.RECORD_AUDIO android.permission.POST_NOTIFICATIONS android.permission.WAKE_LOCK com.google.android.c2dm.permission.RECEIVE com.whitegloveitineraries.family.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          FOUND=$(grep -oE '<uses-permission(-sdk-23)?[^>]*android:name="[^"]*"' /tmp/manifest.xml | sed -E 's/.*android:name="([^"]*)"/\1/' | sort -u)
+          echo "release permissions:"; echo "$FOUND"
+          for P in $FOUND; do
+            case " $ALLOWED " in *" $P "*) echo "allowed: $P" ;; *) echo "::error::NOT ALLOWED in the release manifest: $P"; bad=1 ;; esac
+          done
+          for P in $ALLOWED; do
+            echo "$FOUND" | grep -qx "$P" || echo "::warning::expected permission missing: $P"
+          done
+          if grep -q 'foregroundServiceType=' /tmp/manifest.xml; then echo "::error::a foreground service is declared (location or media)"; bad=1; fi
+          for S in expo.modules.audio.service.AudioControlsService expo.modules.audio.service.AudioRecordingService; do
+            if grep -q "android:name=\"$S\"" /tmp/manifest.xml; then echo "::error::$S must be removed (voice notes play and record only while the app is open)"; bad=1; fi
           done
           echo "--- package / version check ---"
           if grep -q 'package="com.whitegloveitineraries.family"' /tmp/manifest.xml; then echo "package com.whitegloveitineraries.family: ok"; else echo "::error::unexpected package"; bad=1; fi
