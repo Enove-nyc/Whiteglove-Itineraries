@@ -113,6 +113,15 @@ jobs:
       - name: Generate android/ (Continuous Native Generation)
         run: npx expo prebuild --platform android --no-install
 
+      - name: R8 rules for Stripe push provisioning (optional Stripe classes are not on the classpath)
+        working-directory: native-app/android
+        run: |
+          # @stripe/stripe-react-native references com.stripe.android.pushProvisioning.* (issuing push provisioning), which this app
+          # does not use and does not ship (its tapandpay dependency is not on public Maven). Without this, R8 fails with
+          # "Missing class com.stripe.android.pushProvisioning..." in :app:minifyReleaseWithR8 (CI run 48176677190).
+          printf '\n# CI: Stripe push provisioning is unused\n-dontwarn com.stripe.android.pushProvisioning.**\n' >> app/proguard-rules.pro
+          tail -3 app/proguard-rules.pro
+
       - name: Build debug APK
         working-directory: native-app/android
         run: ./gradlew assembleDebug --no-daemon
