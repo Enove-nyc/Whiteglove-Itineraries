@@ -134,7 +134,10 @@ jobs:
         working-directory: native-app/android
         run: |
           echo "$WG_ITIN_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          # lintVital* is skipped: Stripe's push-provisioning dependency needs com.google.android.gms:play-services-tapandpay,
+          # which is not on any public Maven repo, so resolving the release lint classpath fails (CI run 48172553745).
           ./gradlew bundleRelease --no-daemon \
+            -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore" \
             -Pandroid.injected.signing.store.password="$WG_ITIN_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$WG_ITIN_KEY_ALIAS" \
@@ -150,6 +153,8 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
+          EXPECTED_VERSION_CODE: "105"
+          EXPECTED_VERSION_NAME: "2.0.3"
         run: |
           set -euo pipefail
           AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
@@ -172,7 +177,7 @@ jobs:
           grep -o 'package="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
-          grep -q 'android:versionCode="105"' /tmp/manifest.xml && grep -q 'android:versionName="2.0.3"' /tmp/manifest.xml || { echo "::error::expected versionCode 105 / versionName 2.0.3"; exit 1; }
+          grep -q "android:versionCode=\"$EXPECTED_VERSION_CODE\"" /tmp/manifest.xml && grep -q "android:versionName=\"$EXPECTED_VERSION_NAME\"" /tmp/manifest.xml || { echo "::error::expected versionCode $EXPECTED_VERSION_CODE / versionName $EXPECTED_VERSION_NAME"; exit 1; }
           echo "--- permission check (release manifest): EXACT allowlist, 2.0.3 ---"
           # Allowed: INTERNET, VIBRATE, ACCESS_FINE_LOCATION + ACCESS_COARSE_LOCATION (precise, approved by Avraham 2026-12-08 8:14 AM; foreground only)
           # and AndroidX's signature-level DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, plus ACCESS_NETWORK_STATE and
