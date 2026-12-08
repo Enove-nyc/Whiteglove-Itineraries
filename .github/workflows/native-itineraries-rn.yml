@@ -162,7 +162,7 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
-          EXPECTED_VERSION_CODE: "105"
+          EXPECTED_VERSION_CODE: "106"
           EXPECTED_VERSION_NAME: "2.0.3"
         run: |
           set -euo pipefail
