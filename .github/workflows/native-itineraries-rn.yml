@@ -25,6 +25,8 @@ on:
   pull_request:
     paths:
       - "native-app/**"
+      - "native-2.0-transport/**"
+      - ".github/workflows/native-itineraries-rn.yml"
 
 permissions:
   contents: read
