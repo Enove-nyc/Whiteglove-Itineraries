@@ -15,7 +15,7 @@ d3422e35ac6a9091905e28d8ae6e108bc2585c21	__tests__/countdown-203.test.ts
 1f48c2e93b5fb3aebd2a8664677dc37bca1961ae	__tests__/fix-round-203.test.ts
 c4136f90fd80bbb78dab21eb38ca53bb6d968c4f	__tests__/followup-105.test.ts
 25aa31403e3ab9e5191e9df2a5fc1044554c51ed	__tests__/hebrew-screens-203.test.ts
-662537e09382162eb431799948cab5d687f04d4d	__tests__/i18n-parity-203.test.ts
+2f5550cf1d0bd2c7dc1e385b39cb211c422bbe3a	__tests__/i18n-parity-203.test.ts
 f1bd02207b18192897496c8c8046bfbdd09b8732	__tests__/live-open-203.test.ts
 333e7e932fd0206506bc1f3a0aa834a7e8a61890	__tests__/location-accuracy-203.test.ts
 2e417479f1576850cc4439ed2c0834b24fd87d0d	__tests__/location-notice-203.test.ts
@@ -62,7 +62,7 @@ aaa7a92a89c949772b9276e6abad37d0691ca9b6	assets/android-icon-foreground.png
 17b76dda942e41036dd01b7a1129ecbe6713c79e	package.json
 aa665c7d1c40ceccc9adc4bc790f2f9381024fd9	plugins/with-backup-rules.js
 61a0b4f05db358688ca8305bd1300ca257900982	plugins/with-embedded-debug-bundle.js
-3740f90c9cebc2b234e9100425c288ab8548e8b7	plugins/with-no-location-services.js
+89c2ecde30123da01ba51fc9df1bd6056df1c10c	plugins/with-no-location-services.js
 db6538cf33618dd986848709ff2f21796e35d101	public/chat-preview-photo.jpg
 98eb841c40cbaf1a66bb76dcdba2aacf2bf95666	scripts/make_assets.py
 cfdcd1c2040df7c3128c7e26e1d5c6e5156a25a7	src/app/_layout.tsx
@@ -108,7 +108,7 @@ d4465ec9609cccda5c02c5422d4db14e6fd67e2b	src/components/Screen.tsx
 5af9554477f7ed869a6277cb9da046e30f0e93c6	src/components/Segmented.tsx
 0af4c4c242cbe4c106908c3df053578b7b1d3a34	src/components/SupportBridge.tsx
 f22ae6832b68018c8f6f9c583eb102ded3b43c85	src/components/TabBar.tsx
-cb96e33e1485aed5ec4330945f64d88a5ada06d6	src/components/TripRefresh.tsx
+67033789ad0fe1492573e17e5414ed2b1ca05804	src/components/TripRefresh.tsx
 7714657f2a483f49bf0e9088be26230929f7f183	src/components/chat/ChatMedia.tsx
 2f95a9117d46cb8883855bac1263d6f036a784a0	src/components/payments/BalanceCard.tsx
 a32afd74149f075f98ed01bc67fd034b8a543e50	src/components/payments/paySheet.native.ts
@@ -131,9 +131,9 @@ bf5f6f1436dfbfb4554418c9f00846277a825db6	src/data/sample-chat.ts
 1a1481429c87bf0fc9013e4b6280121d9698c662	src/data/sample-rome.ts
 5d265f2efd52380b13fdda907226310132386068	src/data/sample-strings.ts
 c810d04a05557daceef20085693787b2e3ce5e2d	src/data/samples.ts
-0230254f9252e530e86cb65170457657605c236d	src/i18n/en.ts
-c8778645f9e2fd4e05f0bddb21f73bf2624d3a7f	src/i18n/es.ts
-caeca2eeb6ce4cc485bf820ca37962acccbbe50b	src/i18n/he.ts
+c86a99927b1c9b78cf8f323c25bc71470e7c17a1	src/i18n/en.ts
+feea53ca62c94a7f5d59bf4b08a6df9a74300564	src/i18n/es.ts
+abdcb6e49b767c56953c80cfeab0602556ee6770	src/i18n/he.ts
 13980f341062c326db51678b914e43444f842790	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
