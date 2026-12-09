@@ -13,7 +13,7 @@ c1fe2d167ce001138cec06affdc6240ab8e075c5	__tests__/chat-pay.test.ts
 01dbd8b5c4481b0dde418a47f8c39ee2b66ca439	__tests__/client-message-id-105.test.ts
 d3422e35ac6a9091905e28d8ae6e108bc2585c21	__tests__/countdown-203.test.ts
 1f48c2e93b5fb3aebd2a8664677dc37bca1961ae	__tests__/fix-round-203.test.ts
-c4136f90fd80bbb78dab21eb38ca53bb6d968c4f	__tests__/followup-105.test.ts
+2351b67c1c91c3d482304a3cb4b8b0f5d0ab918f	__tests__/followup-105.test.ts
 25aa31403e3ab9e5191e9df2a5fc1044554c51ed	__tests__/hebrew-screens-203.test.ts
 2f5550cf1d0bd2c7dc1e385b39cb211c422bbe3a	__tests__/i18n-parity-203.test.ts
 f1bd02207b18192897496c8c8046bfbdd09b8732	__tests__/live-open-203.test.ts
