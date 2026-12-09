@@ -25,6 +25,8 @@ on:
   pull_request:
     paths:
       - "native-app/**"
+      - "native-2.0-transport/**"
+      - ".github/workflows/native-itineraries-rn.yml"
 
 permissions:
   contents: read
@@ -133,6 +135,21 @@ jobs:
           path: native-app/android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
+      - name: Require Firebase for signed 2.0.4 release
+        if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
+        run: |
+          python3 - <<'PYJSON'
+          import json
+          from pathlib import Path
+          path = Path("google-services.json")
+          assert path.is_file(), "Set the repository Firebase configuration secret before creating a signed release."
+          config = json.loads(path.read_bytes())
+          assert config.get("project_info", {}).get("project_id") == "white-glove-itineraries"
+          clients = config.get("client", [])
+          assert any(c.get("client_info", {}).get("android_client_info", {}).get("package_name") == "com.whitegloveitineraries.family" for c in clients)
+          print("Firebase configuration verified for the expected project and Android package.")
+          PYJSON
+
       - name: Release build (only when signing secrets exist)
         if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
         env:
@@ -162,15 +179,16 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
-          EXPECTED_VERSION_CODE: "106"
-          EXPECTED_VERSION_NAME: "2.0.3"
+          EXPECTED_VERSION_CODE: "107"
+          EXPECTED_VERSION_NAME: "2.0.4"
         run: |
           set -euo pipefail
           AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
           echo "AAB: $AAB"
           sha256sum "$AAB"
           echo "--- jarsigner ---"
-          jarsigner -verify "$AAB" && echo "jarsigner: verified" || echo "jarsigner: NOT verified"
+          jarsigner -verify "$AAB"
+          echo "jarsigner: verified"
           echo "--- signing certificate ---"
           keytool -printcert -jarfile "$AAB" | sed -n '1,20p'
           CERT=$(keytool -printcert -jarfile "$AAB" | awk -F': ' '/SHA256:/{gsub(":","",$2); print tolower($2); exit}')
@@ -187,19 +205,11 @@ jobs:
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
           grep -q "android:versionCode=\"$EXPECTED_VERSION_CODE\"" /tmp/manifest.xml && grep -q "android:versionName=\"$EXPECTED_VERSION_NAME\"" /tmp/manifest.xml || { echo "::error::expected versionCode $EXPECTED_VERSION_CODE / versionName $EXPECTED_VERSION_NAME"; exit 1; }
-          echo "--- permission check (release manifest): EXACT allowlist, 2.0.3 ---"
-          # Allowed: INTERNET, VIBRATE, ACCESS_FINE_LOCATION + ACCESS_COARSE_LOCATION (precise, approved by Avraham 2026-12-08 8:14 AM; foreground only)
-          # and AndroidX's signature-level DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, plus ACCESS_NETWORK_STATE and
-          # ACCESS_WIFI_STATE (normal, install-time; added by the MapLibre SDK, which checks connectivity). Anything else fails,
-          # Chat media: CAMERA (asked only on "Take a photo"; expo-image-picker requires it for the camera),
-          # RECORD_AUDIO (asked only on the mic). MODIFY_AUDIO_SETTINGS (expo-audio's library manifest) is blocked in app.json since 2.0.3 / 105,
-          # so it is NOT allowed here: if it reappears the build fails.
-          # Everything else fails, including ACCESS_BACKGROUND_LOCATION, storage/media, NFC, calendar,
-          # and any foreground service. Push (Firebase Cloud Messaging) adds POST_NOTIFICATIONS (Android 13+, asked in context:
-          # chat card or Settings switch, never at launch), WAKE_LOCK and the FCM receive permission (com.google.android.c2dm.permission.RECEIVE).
-          # RECEIVE_BOOT_COMPLETED stays blocked in app.json (no rescheduled alarms; nothing needs it).
+          echo "--- permission check (release manifest): exact 2.0.4 allowlist ---"
+          # Location, photo, and voice-note behavior is unchanged. User-initiated voice calls alone
+          # add the microphone service, audio routing, and Bluetooth compatibility permission.
           bad=0
-          ALLOWED="android.permission.INTERNET android.permission.VIBRATE android.permission.ACCESS_COARSE_LOCATION android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_NETWORK_STATE android.permission.ACCESS_WIFI_STATE android.permission.CAMERA android.permission.RECORD_AUDIO android.permission.POST_NOTIFICATIONS android.permission.WAKE_LOCK com.google.android.c2dm.permission.RECEIVE com.whitegloveitineraries.family.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ALLOWED="android.permission.INTERNET android.permission.VIBRATE android.permission.ACCESS_COARSE_LOCATION android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_NETWORK_STATE android.permission.ACCESS_WIFI_STATE android.permission.CAMERA android.permission.RECORD_AUDIO android.permission.MODIFY_AUDIO_SETTINGS android.permission.BLUETOOTH android.permission.FOREGROUND_SERVICE android.permission.FOREGROUND_SERVICE_MICROPHONE android.permission.POST_NOTIFICATIONS android.permission.WAKE_LOCK com.google.android.c2dm.permission.RECEIVE com.whitegloveitineraries.family.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           FOUND=$(grep -oE '<uses-permission(-sdk-23)?[^>]*android:name="[^"]*"' /tmp/manifest.xml | sed -E 's/.*android:name="([^"]*)"/\1/' | sort -u)
           echo "release permissions:"; echo "$FOUND"
           for P in $FOUND; do
@@ -208,7 +218,16 @@ jobs:
           for P in $ALLOWED; do
             echo "$FOUND" | grep -qx "$P" || echo "::warning::expected permission missing: $P"
           done
-          if grep -q 'foregroundServiceType=' /tmp/manifest.xml; then echo "::error::a foreground service is declared (location or media)"; bad=1; fi
+          python3 - <<'PYMANIFEST'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("/tmp/manifest.xml").getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+          services = [(s.get(ns+"name"), s.get(ns+"foregroundServiceType"), s.get(ns+"exported"))
+                      for s in root.findall("./application/service") if s.get(ns+"foregroundServiceType")]
+          assert len(services) == 1 and services[0][0] in (
+              ".WgiCallForegroundService", "com.whitegloveitineraries.family.WgiCallForegroundService"
+          ) and services[0][1:] == ("microphone", "false"), "Only the private in-trip microphone foreground service is allowed."
+          PYMANIFEST
           for S in expo.modules.audio.service.AudioControlsService expo.modules.audio.service.AudioRecordingService; do
             if grep -q "android:name=\"$S\"" /tmp/manifest.xml; then echo "::error::$S must be removed (voice notes play and record only while the app is open)"; bad=1; fi
           done
