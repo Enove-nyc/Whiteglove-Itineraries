@@ -30,6 +30,7 @@ import type { TripAlert } from "@/data/trip-alerts";
 export type CompanionKind = "travel" | "sight" | "meal" | "rest" | "shabbos";
 
 export type CompanionItem = {
+  event?: { kind: "flight" | "lodging" | "activity"; id: string };
   time: string;
   title: string;
   place: string;
