@@ -97,23 +97,37 @@ jobs:
           npm run typecheck
           npm test -- --ci
 
-      - name: Firebase config for push (optional; the build works without it)
-        # GOOGLE_SERVICES_JSON_B64 is the base64 of google-services.json (project white-glove-itineraries). It is a repo
-        # SECRET set by the owner, never committed. Without it the app still builds and runs; push shows "Notifications
-        # aren't set up yet" (app.config.js applies the Google Services plugin only when the file exists).
+      - name: Firebase config for push (committed google-services.json; B64 secret only as a fallback)
+        # Since 2.0.4 native-app/google-services.json (the Firebase CLIENT config, not a secret) is committed with the app
+        # and restored from the transport. GOOGLE_SERVICES_JSON_B64 is used ONLY if that file is missing. Neither -> fail.
+        # Only the project id is logged, never the file's contents. A service-account / admin key fails the build.
         env:
           GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
-          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+          set -euo pipefail
+          if [ ! -f google-services.json ] && [ -n "${GOOGLE_SERVICES_JSON_B64:-}" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON_B64" | base64 -d > google-services.json
-            if grep -q '"package_name": "com.whitegloveitineraries.family"' google-services.json; then echo "google-services.json: decoded, package matches (push ON)"
-            else echo "::error::google-services.json is for another package"; rm -f google-services.json; exit 1; fi
-          else
-            echo "::warning::GOOGLE_SERVICES_JSON_B64 is not set: building WITHOUT push (Settings will say 'Notifications aren't set up yet')"
+            echo "google-services.json restored from the GOOGLE_SERVICES_JSON_B64 fallback"
           fi
+          [ -f google-services.json ] || { echo "::error::google-services.json is missing (not committed and no GOOGLE_SERVICES_JSON_B64 fallback)"; exit 1; }
+          python3 - <<'PYJSON'
+          import json, sys
+          c = json.load(open("google-services.json"))
+          if c.get("type") == "service_account" or "private_key" in c:
+              print("::error::google-services.json is a service-account key, not the Firebase client config"); sys.exit(1)
+          pid = c.get("project_info", {}).get("project_id")
+          pkgs = [x.get("client_info", {}).get("android_client_info", {}).get("package_name") for x in c.get("client", [])]
+          if pid != "white-glove-itineraries" or "com.whitegloveitineraries.family" not in pkgs:
+              print("::error::google-services.json is for another Firebase project or package"); sys.exit(1)
+          print("google-services.json present (project white-glove-itineraries)")
+          PYJSON
+          if grep -rlE '"type"[[:space:]]*:[[:space:]]*"service_account"|-----BEGIN (RSA |EC )?PRIVATE KEY-----' --include='*.json' --exclude-dir=node_modules . ; then
+            echo "::error::a service-account / private key file is in native-app/"; exit 1; fi
 
       - name: Generate android/ (Continuous Native Generation)
-        run: npx expo prebuild --platform android --no-install
+        run: |
+          npx expo prebuild --platform android --no-install
+          if [ -f android/app/google-services.json ]; then echo "android/app/google-services.json present (project white-glove-itineraries)"; else echo "::error::prebuild did not place android/app/google-services.json"; exit 1; fi
 
       - name: R8 rules for Stripe push provisioning (optional Stripe classes are not on the classpath)
         working-directory: native-app/android
