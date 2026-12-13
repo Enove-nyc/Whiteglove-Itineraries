@@ -240,7 +240,7 @@ jobs:
                       for s in root.findall("./application/service") if s.get(ns+"foregroundServiceType")]
           assert len(services) == 1 and services[0][0] in (
               ".WgiCallForegroundService", "com.whitegloveitineraries.family.WgiCallForegroundService"
-          ) and services[0][1:] == ("microphone", "false"), "Only the private in-trip microphone foreground service is allowed."
+          ) and services[0][1] in ("microphone", "0x80", "0x00000080", "128") and services[0][2] == "false", "Only the private in-trip microphone foreground service is allowed."
           PYMANIFEST
           for S in expo.modules.audio.service.AudioControlsService expo.modules.audio.service.AudioRecordingService; do
             if grep -q "android:name=\"$S\"" /tmp/manifest.xml; then echo "::error::$S must be removed (voice notes play and record only while the app is open)"; bad=1; fi
