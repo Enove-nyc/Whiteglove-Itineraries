@@ -1,8 +1,8 @@
 6f619081f7fe106490d7431e1d906bfdfb68b219	.env.example
-1c3010b156a3f967e9665eef7d09782ed343c7b3	.github/workflows/native-itineraries-rn.yml
+802224149ccc653e6987ace7b7dae1dcaccf1aee	.github/workflows/native-itineraries-rn.yml
 5a0090d138cad848a760606e3fca8e610f38c434	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-b1be36f0f1b01289fca90eb855d2035f4c915841	CHANGELOG.md
+133aab507ae572bf098af25f9e065243072d1493	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 365b38832e9bedbcc62838c9fa3584c274de110a	__tests__/api-identity.test.ts
@@ -17,8 +17,8 @@ d3422e35ac6a9091905e28d8ae6e108bc2585c21	__tests__/countdown-203.test.ts
 d9552fe474344ac5a7993fa186fecfb3476524c6	__tests__/entry-points-204.test.ts
 246e2e410004814d5345ef9f3a4810da736b1a41	__tests__/final-205g.test.ts
 c2b3beb6ae9fca21eea5cc1e036ad97030c8a02e	__tests__/firebase-config-204.test.ts
-d882fce4e1e6eddd2aaceadc70a6087476dd1608	__tests__/fix-round-203.test.ts
-2675b5c0631ba1b211fe907d1038db61820c5bbc	__tests__/fix-round-205.test.ts
+e5d3ca96dd4c728e4ebed9d55b53dbb572504ebb	__tests__/fix-round-203.test.ts
+2373d4393d0f9bd2bea758ab3c91d324a8e3159c	__tests__/fix-round-205.test.ts
 a5c5f906ca80a4de19c08b2267588b76ea220654	__tests__/followup-105.test.ts
 be7e7c6626cb2a97cb14d0df99a10596f3f754bc	__tests__/header-205d.test.ts
 25aa31403e3ab9e5191e9df2a5fc1044554c51ed	__tests__/hebrew-screens-203.test.ts
@@ -32,9 +32,10 @@ f1bd02207b18192897496c8c8046bfbdd09b8732	__tests__/live-open-203.test.ts
 a310a4b9f48de9d37b5a7be9e74c193b9cbd459e	__tests__/mocks/react-native.ts
 cc94e7c2809dc5ca015caf44d5beea5d1d57c0bc	__tests__/multi-trip.test.ts
 49b8a6a2edd4d7780410d3c8d12a7c069e11c23d	__tests__/nat036-units-zone.test.ts
+01f83372a735ec9d50a7ea75bda11e19309a5cd9	__tests__/nat037-wallet-address.test.ts
 afde5773ec62e5cd9a244b654a0f61db301d3d76	__tests__/native-trip-weather.test.ts
 c3b2b21727ea6f09d894e3b81c69f7da9a327bc1	__tests__/nav-204.test.ts
-982332a2e152ddd5018c709e6cdb2f9e37236924	__tests__/parity-205b.test.ts
+5c7ef47b36be390bb9dce7e058e7d82a2920ef3b	__tests__/parity-205b.test.ts
 fd6117eab7d16963c9acc077e82faf8b32e867a3	__tests__/parity-205c.test.ts
 6161dd1774e56bfe2a02ea9560a3cf10b9a7992d	__tests__/parity-205e.test.ts
 e9eead43411e394490adfe56e56bad3ac24d2f49	__tests__/prefs-passport.test.ts
@@ -46,7 +47,7 @@ dedbdef173b499b9fe1cfe46022ed8db296bc46d	__tests__/sample-i18n-coverage.test.ts
 c5a8299c3f76f06b4f2ebed310f47b90dbc70631	__tests__/sample-integrity-203.test.ts
 db1bf21e79d8f0975d6ed856825f0f69d2523bb2	__tests__/scout.test.ts
 e6c2eebffa4f7c05f3eaee66f16d6b5e060f0743	__tests__/server-contract-203.test.ts
-7367dff8b9607c89f07fe54d390138419949c349	__tests__/settings-203.test.ts
+f3aa2494b3dc17fea34a472f4829ace953a159c1	__tests__/settings-203.test.ts
 0b52df844650dc55f0f035ea987930c32729f8c4	__tests__/sign-in.test.ts
 7e517fc50588854145924084a79fd8a116796bdc	__tests__/signin-chat-203.test.ts
 b095ee1cf86d8a1ed108841e2dc16a88fa62d3a9	__tests__/support-203.test.ts
@@ -55,11 +56,11 @@ e9a516aa5a4f487796d4e7c6205913f8297c2fb9	__tests__/traveler-form.test.ts
 66bf597948c6b69c7a44f2292f34465d7bc47fb1	__tests__/trip-api-203.test.ts
 fa005849186d76bc3edb9cfbb755aa5cd84ba519	__tests__/trip-code.test.ts
 504030059727c1e273a2489f4be248cc01804099	__tests__/units-preview-bidi.test.ts
-8f72392488b011a410d5d8437f5fd1af9066f371	__tests__/vc106-fixes.test.ts
+364146a3bc0275887198cc248866a16e11d92f7e	__tests__/vc106-fixes.test.ts
 eb956707de7c69883a5a226b23864fb01f03156d	__tests__/vc106-server-543.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
 ca097ed59745d977cb566766ddb5a9535cd91dcf	app.config.js
-4882b3190ce0713dc7cd3e51f6bd21b2c3ef6c1b	app.json
+527d1c8fc1f7a9601ad569aeb824ecaba4c42a5f	app.json
 7113b0c12fe77f8da080a085862da14ba0d04009	assets/android-icon-background.png
 aaa7a92a89c949772b9276e6abad37d0691ca9b6	assets/android-icon-foreground.png
 6545c155c9ecc8961901e5ab97ff28b193bd58d0	assets/android-icon-monochrome.png
@@ -125,7 +126,7 @@ ed8017e2c303f3c3743aabdba65db60da9dedc07	src/app/settings/support.tsx
 c0f102a0ede9bfb593914de81f73944250a6226b	src/app/trip/itinerary.tsx
 1c04d59e37e549b5eeb1e45a0d6873c9226d1cdc	src/app/trip/messages.tsx
 af7efcf02924fdc934297036bb24b70097033ace	src/app/trip/today.tsx
-ae0a628b0375eba493c4c32c24d08e0ae92f59f9	src/app/trip/wallet.tsx
+a601e7237e42f921d3b0534f0e95e8879419caac	src/app/trip/wallet.tsx
 7ec25c74f17f0659d5bd006e1abe9c31dc39b305	src/app/trips.tsx
 285e15599165c456601d7a283589fa91759db258	src/components/BookOnSiteLink.tsx
 7b7bc83a71aa707f92a782bf2ce3bfc39c64303a	src/components/BootSplash.tsx
@@ -264,6 +265,7 @@ de5d6c5856720b73c6f82787e7d6d0a321c1948c	src/lib/trips/trip-time.ts
 c04ba4469144328ed4a8ad682f1cabfb9eba6706	src/lib/trips/use-updates.ts
 c67f3bee79a2b5c87dabd86bb17464824c247b83	src/lib/wallet/personal-wallet.ts
 7b2e0b98cf4f03b0eedead8149c41ce70846a338	src/lib/wallet/sha256.ts
+b3b4b92e24ef4c34a73934019c361d81253c3c46	src/lib/wallet/wallet-row-lines.ts
 724abe5de34e51652cdb86d26ae52e1d14b4d5d5	src/lib/weather/locations.ts
 846ff1a7448af82018dd187b6923c7f88adeccc6	src/lib/weather/met-norway.ts
 7a2ddaac7b198794c1096d9e20591b232425516b	src/lib/weather/use-trip-weather.ts
