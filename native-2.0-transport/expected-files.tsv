@@ -2,7 +2,7 @@
 1c3010b156a3f967e9665eef7d09782ed343c7b3	.github/workflows/native-itineraries-rn.yml
 5a0090d138cad848a760606e3fca8e610f38c434	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-62d858be0464e6eb7ff99a46dd07da7de88dbb97	CHANGELOG.md
+b1be36f0f1b01289fca90eb855d2035f4c915841	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 365b38832e9bedbcc62838c9fa3584c274de110a	__tests__/api-identity.test.ts
@@ -31,6 +31,7 @@ f1bd02207b18192897496c8c8046bfbdd09b8732	__tests__/live-open-203.test.ts
 17730cae884173c6e57ece59a789f169227e2015	__tests__/mocks/expo-secure-store.ts
 a310a4b9f48de9d37b5a7be9e74c193b9cbd459e	__tests__/mocks/react-native.ts
 cc94e7c2809dc5ca015caf44d5beea5d1d57c0bc	__tests__/multi-trip.test.ts
+49b8a6a2edd4d7780410d3c8d12a7c069e11c23d	__tests__/nat036-units-zone.test.ts
 afde5773ec62e5cd9a244b654a0f61db301d3d76	__tests__/native-trip-weather.test.ts
 c3b2b21727ea6f09d894e3b81c69f7da9a327bc1	__tests__/nav-204.test.ts
 982332a2e152ddd5018c709e6cdb2f9e37236924	__tests__/parity-205b.test.ts
@@ -53,6 +54,7 @@ b095ee1cf86d8a1ed108841e2dc16a88fa62d3a9	__tests__/support-203.test.ts
 e9a516aa5a4f487796d4e7c6205913f8297c2fb9	__tests__/traveler-form.test.ts
 66bf597948c6b69c7a44f2292f34465d7bc47fb1	__tests__/trip-api-203.test.ts
 fa005849186d76bc3edb9cfbb755aa5cd84ba519	__tests__/trip-code.test.ts
+504030059727c1e273a2489f4be248cc01804099	__tests__/units-preview-bidi.test.ts
 8f72392488b011a410d5d8437f5fd1af9066f371	__tests__/vc106-fixes.test.ts
 eb956707de7c69883a5a226b23864fb01f03156d	__tests__/vc106-server-543.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
@@ -108,14 +110,14 @@ b71b90086ad5fca70131982a32fb448870d2df87	src/app/pass/[id].tsx
 d6aad7a929fcbb7ed3a80f680de731f9b008c6d5	src/app/settings/calendar.tsx
 c5c45d995879a688c028ec898daf74f43d4752fb	src/app/settings/delete-data.tsx
 8f2fe16ec6853d202211c914b8cc363713d57715	src/app/settings/help.tsx
-07d939f021029110e87e57c91dff623132968afa	src/app/settings/index.tsx
+d6954b9edcc03187798790524ad41c6e41d6dd6c	src/app/settings/index.tsx
 930684a89faf7aeaba1e7a4c9dfdc8bbe7e54c14	src/app/settings/language.tsx
 65520f47142f1206639768382af2952dcabdead9	src/app/settings/notifications.tsx
 baf0a5fcac84ef979ea31e1bf85718c39d7cfe5d	src/app/settings/offline.tsx
 76f5510de533ff8e070d166765fff0155573d98d	src/app/settings/privacy.tsx
 1016771dcd421423fa244ce4b01f7b9e3105e96f	src/app/settings/profile.tsx
 ed8017e2c303f3c3743aabdba65db60da9dedc07	src/app/settings/support.tsx
-cd78d77cdb34dfae147ed9b1876a8798141f4e37	src/app/settings/units.tsx
+0f78df67b12f65827609e5ced2ec34d1bdc62028	src/app/settings/units.tsx
 9cf9b425e6f1558b7914c7ea185ac7da9ffad7e8	src/app/sign-in.tsx
 38a484ed1e47e820d8d26f9e3737a4e91e7c3b6f	src/app/traveler-form.tsx
 67f212a350683ba14d224edd92e07eb4aed4c49e	src/app/trip/_layout.tsx
@@ -176,7 +178,7 @@ b6f291393fee2d40edd1b32fc830463c275b60e4	src/i18n/call-copy.ts
 47524609874059918e7baca65fe2cdbd4e32b993	src/i18n/en.ts
 271aa35d5e0ae0566bb0d76c5be7b2e95090cf45	src/i18n/es.ts
 24f53600a78a2888bc920227336f532268943ef0	src/i18n/he.ts
-2e2f588d1ea2f946d4ee1d827c2562f953efcfa7	src/i18n/i18n.ts
+47a49de701614a0d46a5b3d30f70740cf4d9f286	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
 f0460e0e3d152381431449c7ae74012f4464638c	src/lib/api/config.ts
