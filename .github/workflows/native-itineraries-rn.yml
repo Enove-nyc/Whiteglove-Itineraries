@@ -149,7 +149,7 @@ jobs:
           path: native-app/android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
-      - name: Require Firebase for signed 2.0.6 release
+      - name: Require Firebase for signed 2.0.7 release
         if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
         run: |
           python3 - <<'PYJSON'
@@ -193,8 +193,8 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
-          EXPECTED_VERSION_CODE: "113"
-          EXPECTED_VERSION_NAME: "2.0.6"
+          EXPECTED_VERSION_CODE: "114"
+          EXPECTED_VERSION_NAME: "2.0.7"
         run: |
           set -euo pipefail
           AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
@@ -219,7 +219,7 @@ jobs:
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
           grep -q "android:versionCode=\"$EXPECTED_VERSION_CODE\"" /tmp/manifest.xml && grep -q "android:versionName=\"$EXPECTED_VERSION_NAME\"" /tmp/manifest.xml || { echo "::error::expected versionCode $EXPECTED_VERSION_CODE / versionName $EXPECTED_VERSION_NAME"; exit 1; }
-          echo "--- permission check (release manifest): exact 2.0.6 allowlist (since vc112: USE_FULL_SCREEN_INTENT for ringing calls) ---"
+          echo "--- permission check (release manifest): exact 2.0.7 allowlist (since vc112: USE_FULL_SCREEN_INTENT for ringing calls) ---"
           # Location, photo, and voice-note behavior is unchanged. User-initiated voice calls alone
           # add the microphone service, audio routing, and Bluetooth compatibility permission.
           bad=0
