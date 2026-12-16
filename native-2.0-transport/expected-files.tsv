@@ -2,7 +2,7 @@
 d8d2008cdda55bc859108ff3e8bb80572c137299	.github/workflows/native-itineraries-rn.yml
 5a0090d138cad848a760606e3fca8e610f38c434	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-b66ddaacc496e1f93abac8d910a22372ea082f43	CHANGELOG.md
+c744f0aad984ba4f4603bb1205959e5c4b8c4089	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 3b18bcc2d230697c9f03872e4fefd18d32e1fc92	__tests__/api-identity.test.ts
@@ -68,7 +68,7 @@ b2c97e1d1c4ca2bf9659693e8b7aa48fa7a688e3	__tests__/vc115-chat-bottom.test.ts
 7b0e3a43d8e2ec180ace19d4259ec318b7fe8502	__tests__/vc116-call-sounds.test.ts
 0c74d2795cd9b25c6df601056216a1dca6fba4d5	__tests__/vc117-two-person-call.test.ts
 3e44faae453b52e1915d105589ef526d09fe37a6	__tests__/vc118-tabbar-fixes.test.ts
-a90d86676b5b53199dce0ea766633d51cde34e1e	__tests__/vc119-strip-hebrew.test.ts
+24e5540295907074e40ebff5b31c923e205757f3	__tests__/vc119-strip-hebrew.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
 ca097ed59745d977cb566766ddb5a9535cd91dcf	app.config.js
 a14a280987781a791a93a43e6e8f18a71c22b5c3	app.json
@@ -213,7 +213,7 @@ c810d04a05557daceef20085693787b2e3ce5e2d	src/data/samples.ts
 5938ec39755d2a048c69ef06eb2358d47beb76aa	src/i18n/call-copy.ts
 c26ede28cbb1f75b0c4ab2b3e3e0884b99aeddbc	src/i18n/en.ts
 307f3bb117cf7ba7dc1d5b6464561fdaf5630401	src/i18n/es.ts
-7f913e373eb9b8b86e4e6a850701347ee3a54e11	src/i18n/he.ts
+8e954c7bc3db213eb5d0ebbb45908d1285faa3d0	src/i18n/he.ts
 47a49de701614a0d46a5b3d30f70740cf4d9f286	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
