@@ -149,7 +149,7 @@ jobs:
           path: native-app/android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
-      - name: Require Firebase for signed 2.0.12 release
+      - name: Require Firebase for signed 2.1.0 release
         if: ${{ env.WANT_RELEASE == 'true' && env.HAS_KEY == 'true' }}
         run: |
           python3 - <<'PYJSON'
@@ -193,8 +193,8 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
-          EXPECTED_VERSION_CODE: "119"
-          EXPECTED_VERSION_NAME: "2.0.12"
+          EXPECTED_VERSION_CODE: "120"
+          EXPECTED_VERSION_NAME: "2.1.0"
         run: |
           set -euo pipefail
           AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
@@ -219,11 +219,13 @@ jobs:
           grep -o 'android:versionCode="[^"]*"' /tmp/manifest.xml | head -1
           grep -o 'android:versionName="[^"]*"' /tmp/manifest.xml | head -1
           grep -q "android:versionCode=\"$EXPECTED_VERSION_CODE\"" /tmp/manifest.xml && grep -q "android:versionName=\"$EXPECTED_VERSION_NAME\"" /tmp/manifest.xml || { echo "::error::expected versionCode $EXPECTED_VERSION_CODE / versionName $EXPECTED_VERSION_NAME"; exit 1; }
-          echo "--- permission check (release manifest): exact 2.0.12 allowlist (since vc112: USE_FULL_SCREEN_INTENT for ringing calls) ---"
+          echo "--- permission check (release manifest): exact 2.1.0 allowlist (since vc112: USE_FULL_SCREEN_INTENT for ringing calls) ---"
           # Location, photo, and voice-note behavior is unchanged. User-initiated voice calls alone
           # add the microphone service, audio routing, and Bluetooth compatibility permission.
+          # 2.1.0: ML Kit GenAI (Gemini Nano on the phone, quick add) binds to the system AICore service. Normal-level,
+          # no prompt shown, no data leaves the phone through it.
           bad=0
-          ALLOWED="android.permission.INTERNET android.permission.VIBRATE android.permission.ACCESS_COARSE_LOCATION android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_NETWORK_STATE android.permission.ACCESS_WIFI_STATE android.permission.CAMERA android.permission.RECORD_AUDIO android.permission.MODIFY_AUDIO_SETTINGS android.permission.BLUETOOTH android.permission.FOREGROUND_SERVICE android.permission.FOREGROUND_SERVICE_MICROPHONE android.permission.POST_NOTIFICATIONS android.permission.USE_FULL_SCREEN_INTENT android.permission.WAKE_LOCK com.google.android.c2dm.permission.RECEIVE com.whitegloveitineraries.family.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          ALLOWED="android.permission.INTERNET android.permission.VIBRATE android.permission.ACCESS_COARSE_LOCATION android.permission.ACCESS_FINE_LOCATION android.permission.ACCESS_NETWORK_STATE android.permission.ACCESS_WIFI_STATE android.permission.CAMERA android.permission.RECORD_AUDIO android.permission.MODIFY_AUDIO_SETTINGS android.permission.BLUETOOTH android.permission.FOREGROUND_SERVICE android.permission.FOREGROUND_SERVICE_MICROPHONE android.permission.POST_NOTIFICATIONS android.permission.USE_FULL_SCREEN_INTENT android.permission.WAKE_LOCK com.google.android.c2dm.permission.RECEIVE com.whitegloveitineraries.family.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION com.google.android.apps.aicore.service.BIND_SERVICE"
           FOUND=$(grep -oE '<uses-permission(-sdk-23)?[^>]*android:name="[^"]*"' /tmp/manifest.xml | sed -E 's/.*android:name="([^"]*)"/\1/' | sort -u)
           echo "release permissions:"; echo "$FOUND"
           for P in $FOUND; do
