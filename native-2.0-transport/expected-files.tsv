@@ -2,7 +2,7 @@
 b7a141262386f705468ecb372c8dc8e154b3a50d	.github/workflows/native-itineraries-rn.yml
 b5760aa3ace114b47f843bde07f92a5c303ecd26	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-cafd0f28dac302fcc0c81cd1bc47e76f26565348	CHANGELOG.md
+d0cd23b15a26cbf99dfa89ab0c09c8fdf228c129	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 fe7305d9d0dd8c2c33021bdec1cfbf6e3bf45c4f	__tests__/api-identity.test.ts
@@ -33,6 +33,7 @@ a310a4b9f48de9d37b5a7be9e74c193b9cbd459e	__tests__/mocks/react-native.ts
 cc94e7c2809dc5ca015caf44d5beea5d1d57c0bc	__tests__/multi-trip.test.ts
 49b8a6a2edd4d7780410d3c8d12a7c069e11c23d	__tests__/nat036-units-zone.test.ts
 01f83372a735ec9d50a7ea75bda11e19309a5cd9	__tests__/nat037-wallet-address.test.ts
+f01e4e67d4fd166f567cfe1cee5a2ef4bd6a2f06	__tests__/nat083-087-fixes.test.ts
 afde5773ec62e5cd9a244b654a0f61db301d3d76	__tests__/native-trip-weather.test.ts
 c3b2b21727ea6f09d894e3b81c69f7da9a327bc1	__tests__/nav-204.test.ts
 e9ab6314307e7f7de5c9c3fb6eb9958d13f55d39	__tests__/parity-205b.test.ts
@@ -105,7 +106,7 @@ fa4e781a02e5f9535f9fd842832a8527bc8236bf	__tests__/vc144-mustfix.test.ts
 08769b547d8f89038f5be90cb9be20eec42f7f2f	__tests__/vc146-tester-fixes.test.ts
 99dfca93b0162f440379d13298d5b161c7cdd12c	__tests__/vc147-fixes.test.ts
 143a6dc558e8ec565213c4eb773ce375a15cca5d	__tests__/vc148-still-to-book.test.ts
-1b3bb9e2f2b4e9326f2c3af4ca7632fe60fda600	__tests__/vc149-fixes.test.ts
+662674aad66ae0de111776bdfd7db912c10136a6	__tests__/vc149-fixes.test.ts
 33d1d236e044357451810cf18eeb017cbe44ae67	__tests__/vc150-batch.test.ts
 63a806e238c7c9c12d28b10b0c416ba2a336f697	__tests__/vc150-features.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
@@ -233,7 +234,7 @@ ea85cefda88fc9118c0ff7b47d8fe7d5cee24b3f	plugins/with-voice-foreground-service.j
 db6538cf33618dd986848709ff2f21796e35d101	public/chat-preview-photo.jpg
 98eb841c40cbaf1a66bb76dcdba2aacf2bf95666	scripts/make_assets.py
 29a4909377a66b1d5cddd8e765a4d9ab31345375	src/app/_layout.tsx
-6f5d37dd24e1c46fc281ebaf27ecfb83d2fc54f3	src/app/booking/[id].tsx
+296b40f0bf6a3214f0a535326a00c6de029a8a75	src/app/booking/[id].tsx
 9762fdbe5bffea419297cd909fd937ae624c940e	src/app/call-preview.tsx
 373a12403c8715e38238d230eb7e4b8041db3bb0	src/app/call.tsx
 0d3b39c3a4b17ad85ec7fb0fb994a68e82deeb4b	src/app/chat.tsx
@@ -266,9 +267,9 @@ adc25e7247807a14db25cec02c13ef898b0e80c2	src/app/sign-in.tsx
 3576c9484365237c27ea586bb0c06845ff34bd2b	src/app/traveler-form.tsx
 c5ed27706d8d04f98adde83f797ede4bd26702c1	src/app/trip/_layout.tsx
 7e410a92f7b472240fb47e1bb18de4031a0a34a7	src/app/trip/account.tsx
-e0d98fa1535912e08cf1b4c64d5474358e946871	src/app/trip/itinerary.tsx
+f7d18521ee9b7b2e2dc5148041ea2c332b39ef2a	src/app/trip/itinerary.tsx
 1c04d59e37e549b5eeb1e45a0d6873c9226d1cdc	src/app/trip/messages.tsx
-ec0d08f796c3cbd75b2585326d4529bd4767acc5	src/app/trip/today.tsx
+b7bbeae323b444ba0fa6a5a7bd941b87a4a189ca	src/app/trip/today.tsx
 f4408ce558ff32c10630f0ca59f94e170239bbca	src/app/trip/wallet.tsx
 78b8e65bd86693389714a070f45191f56ed2fdb5	src/app/trips.tsx
 285e15599165c456601d7a283589fa91759db258	src/components/BookOnSiteLink.tsx
@@ -319,7 +320,7 @@ bb425301a9abe50b57bb9eb97c4cec1b7a8591d6	src/components/quickadd/useQuickAdd.ts
 77ddbddbb96d4d0e3b946feacbcd52e968c8074a	src/components/scout/DayMapSection.tsx
 27862257457ce1aefa50e0683522c96901dad6a0	src/components/scout/LoyaltyOnBooking.tsx
 b40c8cc7984df6e495d2edff047908bdb846a4b9	src/components/scout/TravelTimeDialog.tsx
-94cf2df2682eb115939be940a7b6651ece6ff642	src/components/scout/TripAlerts.tsx
+18cec3ddb7226a963ae5f47ad90859bb396fe9a9	src/components/scout/TripAlerts.tsx
 cf50c1ef53d9dad472238f549dcdfe2e58335fa8	src/components/scout/TripMap.native.tsx
 e97dccaff0f86278775c259db98fc51fcdd5ca24	src/components/scout/TripMap.tsx
 166e92cb175e94a15b07cd2ec40a1fc1b8455ce2	src/components/scout/cards.tsx
@@ -336,9 +337,9 @@ f7c5c564a7249c0be3a20eeb483edda5db84c518	src/data/sample-chat.ts
 5d265f2efd52380b13fdda907226310132386068	src/data/sample-strings.ts
 c810d04a05557daceef20085693787b2e3ce5e2d	src/data/samples.ts
 3f2a849effeb37f3900516b8a9312c90626738bc	src/i18n/call-copy.ts
-877da56ee2458688aff4839c4762ae5e2c0bfeb7	src/i18n/en.ts
-0f0dfebad0e8f016b19492e2cafb9cd0a4fad56d	src/i18n/es.ts
-222dfc231d7725df1dc5bde76366111684ca4167	src/i18n/he.ts
+038311c37137ded7c22c6c7f24c6b11de43712b4	src/i18n/en.ts
+601f2568cec81c2e534cf577d4c47899cf2cf78b	src/i18n/es.ts
+0eff2c6f695aa4aa3d4b3e57bb4b792714547658	src/i18n/he.ts
 47a49de701614a0d46a5b3d30f70740cf4d9f286	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
@@ -465,6 +466,7 @@ fa76737463ba02af41b32ca083f5910f7d00cb19	src/lib/trips/airports.ts
 0d684cd4bea9f317471b30bc62ecfa1721d1d8f6	src/lib/trips/countdown.ts
 a5e57a541097d95035b74c4162f3003971bc3255	src/lib/trips/current-trip.tsx
 d0259da26e4db00117f98b932258adbb09395f47	src/lib/trips/day-extras.ts
+775da6f02c1cf6115aa8c75a786b45818575ac00	src/lib/trips/day-order.ts
 70c470baf788ce9db09b9e922462c5b0b719eac4	src/lib/trips/delay-ripple.ts
 19fc32a18f66f4914926452d1b00323d4a62ca84	src/lib/trips/directions.ts
 9c272959b27a9eafd0f443414aebe6c11f9a5518	src/lib/trips/exif-gps.ts
