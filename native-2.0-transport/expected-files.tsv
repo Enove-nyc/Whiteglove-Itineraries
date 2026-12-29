@@ -2,7 +2,7 @@
 611419caf826de7772cc01a0de1b6604dadf07c2	.github/workflows/native-itineraries-rn.yml
 b5760aa3ace114b47f843bde07f92a5c303ecd26	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-f1b546d9909581bc81587f48cb7cc97c78d82e00	CHANGELOG.md
+275480991654aea80caf51a107a904495bb0fffd	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 b530820b3d33f305a81ab4e673fd11d6dfa000ec	__tests__/api-identity.test.ts
@@ -57,6 +57,7 @@ c5a8299c3f76f06b4f2ebed310f47b90dbc70631	__tests__/sample-integrity-203.test.ts
 db1bf21e79d8f0975d6ed856825f0f69d2523bb2	__tests__/scout.test.ts
 e6c2eebffa4f7c05f3eaee66f16d6b5e060f0743	__tests__/server-contract-203.test.ts
 3fbb730a541cf6f4a4c305e51d6320be471db23e	__tests__/settings-203.test.ts
+2f7d92426c48a6523d961a0f7a534f012843b3b5	__tests__/setup-hermes-intl.ts
 0b52df844650dc55f0f035ea987930c32729f8c4	__tests__/sign-in.test.ts
 7e517fc50588854145924084a79fd8a116796bdc	__tests__/signin-chat-203.test.ts
 b095ee1cf86d8a1ed108841e2dc16a88fa62d3a9	__tests__/support-203.test.ts
@@ -101,7 +102,7 @@ ba474c5f0e22d16affbd61f4aef80a06de16ca2a	__tests__/vc133-remove-trip-local.test.
 1a22ea5d8f40222bc89c68e6dcd311de5530c2b7	__tests__/vc134-stale-join.test.ts
 0c22b1f563c99bb9ae54c9ba0557c4ba188a83b6	__tests__/vc135-stale-caller.test.ts
 e1889361d51850caff30e5ec6f81712155b36155	__tests__/vc136-call-matrix.test.ts
-4a5c0a99016d7a0b00f7c38c8d073e9259c3f599	__tests__/vc137-qa-call-probe.test.ts
+a3406c45e67b6acd458ef0b03ba9310348db1555	__tests__/vc137-qa-call-probe.test.ts
 f3bd0bebc04a08c6035c2fb52fc96d14c6975cdf	__tests__/vc138-random-calls.test.ts
 b1b0afdeb8fb71fe1876590b227e92ce5fb822f1	__tests__/vc139-features.test.ts
 785ed84ac5f94b05ea6854620d057417124124b3	__tests__/vc140-feature-delivery-and-routes.test.ts
@@ -124,6 +125,7 @@ aa284fab3eff62f2b7135ab3f2d19f2e6c92871a	__tests__/vc153-followup.test.ts
 7ce5759b0345afb72b33895f13d35cc9e724989b	__tests__/vc156-account-trips.test.ts
 8eed6f345a38e1c685549c42901ed24cb19d0c61	__tests__/vc156-google-signin.test.ts
 7c7397b5ffdad934f08fc0e87b2f6e917014c06b	__tests__/vc156-pickup-change.test.ts
+9b332587fd90028728153dda3d7dd0ae1be5ba77	__tests__/vc156-qa-fixes.test.ts
 19e4a7c57eb9d24839352883f2d5d588d3f9d47a	__tests__/vc156-rebuild.test.ts
 8ad9866301880cc833b414d9344aa31e7d63d06a	__tests__/vc156-stop-pin.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
@@ -244,7 +246,7 @@ d221a334137db6d45c7001788d4627886c5d31ea	modules/wgi-qr-scan/expo-module.config.
 4d5a24356f0426dfde7ba7051b92d72cfa0090cf	modules/wgi-qr-scan/index.ts
 e2df791db8ff34d3e3b3e8a30df35341e9acc59a	modules/wgi-qr-scan/package.json
 664804c078da0e268ff87b6cdb5057f09feaf961	package-lock.json
-beac050b9425188717803f1e1671584b7a5204e9	package.json
+65585578d0db234837d4783554a773eb706353a8	package.json
 44298e48b2ff592ebfcc146865ee09a40c124211	plugins/android/WgiCallForeground.kt
 aa665c7d1c40ceccc9adc4bc790f2f9381024fd9	plugins/with-backup-rules.js
 74e877e367cee74cbc51d8a54932070c5c0ad33a	plugins/with-dial-queries.js
@@ -260,9 +262,9 @@ db6538cf33618dd986848709ff2f21796e35d101	public/chat-preview-photo.jpg
 aae2ad9f76a65dc12eb063d0efb49549161d62c5	src/app/booking/[id].tsx
 9762fdbe5bffea419297cd909fd937ae624c940e	src/app/call-preview.tsx
 373a12403c8715e38238d230eb7e4b8041db3bb0	src/app/call.tsx
-d72d75c6b1d352fd97fffdff9ffac7699672bae5	src/app/chat.tsx
+0fc2766e95c7b277bed0f8200b215b6ed0981b1f	src/app/chat.tsx
 25c44ae6ed92c8836b87d661e0bc53c230fc534a	src/app/import.tsx
-9e09bdc4a89120ea9d152bafa491469f674ececf	src/app/index.tsx
+a7b0fb3c9f72b71aa5a3ecf72623716227a12c35	src/app/index.tsx
 47345cf4897e3ae9d137c3e55d261bd507c2da20	src/app/location-why.tsx
 0378d5991b3639829bc2c54bbfd90a99f79a5013	src/app/loyalty.tsx
 28e2733b384a83f556be21c176769f5d50670129	src/app/notifications.tsx
@@ -289,8 +291,8 @@ aefe8e5d413bdaf87091cd09c25a2a48549e9972	src/app/settings/security.tsx
 b616671035813662eb59ac6cd3b8f876ee1eebbd	src/app/sign-in.tsx
 83a4b8cf63dd11279d058e4edb169811ead4f9a2	src/app/traveler-form.tsx
 c5ed27706d8d04f98adde83f797ede4bd26702c1	src/app/trip/_layout.tsx
-25a680ffc09b1fb5a77bb3e1e8227257217737f4	src/app/trip/account.tsx
-18033717ea2d7f86ce827a5f78c3b864f3251cc6	src/app/trip/itinerary.tsx
+cf54b46d355ee14c840cffe2892a76bcd7af12bb	src/app/trip/account.tsx
+c693d9117038ebe8dce3416edd6453063802189a	src/app/trip/itinerary.tsx
 1c04d59e37e549b5eeb1e45a0d6873c9226d1cdc	src/app/trip/messages.tsx
 7367e491205635075bdf12cc36f7889b77e16e6d	src/app/trip/today.tsx
 c38bbe0ff351159cbe2cea114cf9dbf09aae4d25	src/app/trip/wallet.tsx
@@ -315,7 +317,7 @@ e4136d207f2d8db80b276419ac6bcaa3bb1f5ef6	src/components/PackingChecklist.tsx
 8fc9a975a1fbf7a1124a9e3a2ba561d87b4d8396	src/components/PushBridge.tsx
 a54563022ee3e81e193f3f3a3e6cc4e1ff6d0c0b	src/components/QrCode.tsx
 1eb7bfb6cae1d6a798066695130e2d68fdb8b793	src/components/ReadyCheck.tsx
-a4af4d36d1a5430cea56fdcb87dadceda68ed9b2	src/components/SampleBanner.tsx
+bbe9c56a5680078f533eaf319e9a71c093873c05	src/components/SampleBanner.tsx
 2379957ff68c12111d50a2110e3276a001569ecb	src/components/Screen.tsx
 ad4d3380e34a412862430383986610f5ce1e3030	src/components/Segmented.tsx
 f308fc7d24b09eae4c455289b0bc3cd42b8ad8b9	src/components/StopChatButton.tsx
@@ -361,18 +363,18 @@ e4245aebc20b1620efd10f8e9eebac93fb7c3ad1	src/components/settings-ui.tsx
 2b1ee3ca0203cfb626e1d67060fb6ec3adc95758	src/components/ui.tsx
 8b2389bc945f62a1f2032228d3dea5238cecec67	src/data/packing-basics.ts
 0431cf2d7fea9ad32285071676377b66ab31c95c	src/data/sample-builder.ts
-f7c5c564a7249c0be3a20eeb483edda5db84c518	src/data/sample-chat.ts
+de06a92ed83698731eee127c1b2590320704efb3	src/data/sample-chat.ts
 108a782ba5652c64ebad333656781daa9ab144ec	src/data/sample-lisbon.ts
 0cc40baef3856b1d28d42595b6a9da5fc9ced548	src/data/sample-paris-scout.ts
 845d92a005442b6f0e5771a0803e931bdb99d852	src/data/sample-paris.ts
 0992964748730cb8ce818a34c14ed89eb8aa3261	src/data/sample-rome-scout.ts
 1a1481429c87bf0fc9013e4b6280121d9698c662	src/data/sample-rome.ts
-5d265f2efd52380b13fdda907226310132386068	src/data/sample-strings.ts
+4dd784578e06988eb0b2ff339517d9eef2102924	src/data/sample-strings.ts
 c810d04a05557daceef20085693787b2e3ce5e2d	src/data/samples.ts
 3f2a849effeb37f3900516b8a9312c90626738bc	src/i18n/call-copy.ts
-651b1660693c40f64c248f26a914f09b580da7b3	src/i18n/en.ts
-2133b436285290991d54907f79f5d0f9b36b0dbb	src/i18n/es.ts
-bc5d8795f5a0f43021499a966d5c8515b3ec46d5	src/i18n/he.ts
+e11427f188295de3ceda834e869c1b4a66c144a2	src/i18n/en.ts
+3b020c1b73c434488dafa8290c2c01d8bab34346	src/i18n/es.ts
+31dc681a50b791bb239e5d678abe6bc18c6032d1	src/i18n/he.ts
 47a49de701614a0d46a5b3d30f70740cf4d9f286	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
@@ -420,6 +422,7 @@ cd484522b7c6629dd87bd5436b8d2f474555c318	src/lib/countdown/countdown-core.ts
 dea6d603180093d72c709d8cdcd8e5785d436c0e	src/lib/countdown/countdown.ts
 08430727e340f73cb568ef1f4155ea13a509ed75	src/lib/flags.ts
 46afbfcd170fcf3eb9baf7f47fc77fd36d6c8914	src/lib/forms/traveler-form.ts
+3c10be886f19bb7516035a3e7e8f56c3f079e007	src/lib/i18n/join-list.ts
 a83321014e837252947f703bb50086405da64aa6	src/lib/identity/account-trips.ts
 2bf5fd0546ab4b02ca57b398be6b29e1cbc43782	src/lib/identity/google-errors.ts
 8a3f5e2c92644ca566c57b734063f27ece756f53	src/lib/identity/identity-store.ts
@@ -461,7 +464,7 @@ a18d1d15bf3102e3446ea2d6bf7e570550061fda	src/lib/push/notification-settings.ts
 d2b85a95a4818af52cfaeea051452fdae1ef9833	src/lib/push/push-hooks.ts
 38344e0922c5f96e783de6084ffb06000850c736	src/lib/push/push-outcome.ts
 bc9db312a5006d8a7b7ef4a572c47f85c6982876	src/lib/push/push-register.ts
-c117956851f1d5f80894c396f5ef556583ae32bb	src/lib/push/push.native.ts
+e2de41da263cae5e58600b6ea15e5af6d74c6b93	src/lib/push/push.native.ts
 dc328ac2943c48c37cc75358d8f1ebf6a849127d	src/lib/push/push.ts
 cf7728c3a363e7aad986cf90815e6fbab3b20ce9	src/lib/push/use-push.ts
 dbb8de10a1682dcd0651c7b46f966238c53ac50c	src/lib/qr.ts
@@ -498,7 +501,7 @@ bcfd7db36311e48dcdb4e72ad0fdb27a8e20d89a	src/lib/support/support-runtime.ts
 3db5e9401f9ff1a215c8678e521dbdcb8786b9d1	src/lib/support/support-service.ts
 623e05e6d05c1c54c591a2ca8d7e108096e36fea	src/lib/time/use-now.ts
 9f216ec162bc24bb700c1d5d3cf16e5dcd2e6391	src/lib/time/zone-name.ts
-d6cea43e7286deb2544d2167cdaa2acd42bd9631	src/lib/time/zoned.ts
+2e77ff6f4d8fce60a8c12a57f5737529c9efbcb6	src/lib/time/zoned.ts
 a9c0a21c93d669d6310290dc3f174451db6e3b1a	src/lib/trips/activity-suggestions.ts
 26e6a523d91535ec797fc3af01456be920c74a06	src/lib/trips/ai-link.ts
 fa76737463ba02af41b32ca083f5910f7d00cb19	src/lib/trips/airports.ts
@@ -506,7 +509,7 @@ fa76737463ba02af41b32ca083f5910f7d00cb19	src/lib/trips/airports.ts
 10c78cf5e4c0326b1bc7325eb2222f1e38cbf3e4	src/lib/trips/arrival-transfer.ts
 20ea5ad9039667aadcacea804d59abd7b5aa1268	src/lib/trips/cancel-deadlines.ts
 84e1b7f0e516200bd6265e63cf110420ae8debca	src/lib/trips/cancel-store.ts
-f6b8833b17d862e5e7851f718456cafb90536a7c	src/lib/trips/closed-days.ts
+8b44e6574bedf73c863a36dcd212fe01b0848555	src/lib/trips/closed-days.ts
 0d684cd4bea9f317471b30bc62ecfa1721d1d8f6	src/lib/trips/countdown.ts
 b1ace5152c6c384d09f34053df1bda57584620b1	src/lib/trips/current-trip.tsx
 d0259da26e4db00117f98b932258adbb09395f47	src/lib/trips/day-extras.ts
