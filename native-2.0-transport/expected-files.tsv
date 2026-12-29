@@ -124,7 +124,7 @@ aa284fab3eff62f2b7135ab3f2d19f2e6c92871a	__tests__/vc153-followup.test.ts
 7ce5759b0345afb72b33895f13d35cc9e724989b	__tests__/vc156-account-trips.test.ts
 8eed6f345a38e1c685549c42901ed24cb19d0c61	__tests__/vc156-google-signin.test.ts
 7c7397b5ffdad934f08fc0e87b2f6e917014c06b	__tests__/vc156-pickup-change.test.ts
-319e69a937bce128f83b2d7a256a07b06469fd19	__tests__/vc156-rebuild.test.ts
+19e4a7c57eb9d24839352883f2d5d588d3f9d47a	__tests__/vc156-rebuild.test.ts
 8ad9866301880cc833b414d9344aa31e7d63d06a	__tests__/vc156-stop-pin.test.ts
 d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
 ca097ed59745d977cb566766ddb5a9535cd91dcf	app.config.js
