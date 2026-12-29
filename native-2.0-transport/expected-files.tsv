@@ -2,7 +2,7 @@
 611419caf826de7772cc01a0de1b6604dadf07c2	.github/workflows/native-itineraries-rn.yml
 b5760aa3ace114b47f843bde07f92a5c303ecd26	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-4e65dae27505dd002f13c8ddcb9ae9c49f332d6d	CHANGELOG.md
+209e1d94d7f58b27151eecb5dcb568b929c427bd	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 b530820b3d33f305a81ab4e673fd11d6dfa000ec	__tests__/api-identity.test.ts
@@ -14,6 +14,7 @@ ba1663c08f30b83f0445e26b99cce88f768da771	__tests__/calls-204.test.ts
 c1fe2d167ce001138cec06affdc6240ab8e075c5	__tests__/chat-pay.test.ts
 01dbd8b5c4481b0dde418a47f8c39ee2b66ca439	__tests__/client-message-id-105.test.ts
 65d7420b14f66f8ac2f94fb73488687cec1642ca	__tests__/countdown-203.test.ts
+62945b7987f697853d97f835e764a048082422e5	__tests__/device-features-2135.test.ts
 d9552fe474344ac5a7993fa186fecfb3476524c6	__tests__/entry-points-204.test.ts
 246e2e410004814d5345ef9f3a4810da736b1a41	__tests__/final-205g.test.ts
 c2b3beb6ae9fca21eea5cc1e036ad97030c8a02e	__tests__/firebase-config-204.test.ts
@@ -107,7 +108,7 @@ a3406c45e67b6acd458ef0b03ba9310348db1555	__tests__/vc137-qa-call-probe.test.ts
 f3bd0bebc04a08c6035c2fb52fc96d14c6975cdf	__tests__/vc138-random-calls.test.ts
 b1b0afdeb8fb71fe1876590b227e92ce5fb822f1	__tests__/vc139-features.test.ts
 785ed84ac5f94b05ea6854620d057417124124b3	__tests__/vc140-feature-delivery-and-routes.test.ts
-a9558bccfde469356040f079aca8513ab1ceaa40	__tests__/vc142-features.test.ts
+5077433ede03e64fea7f78ea65ae33cc7423cfeb	__tests__/vc142-features.test.ts
 b15e3465a56d98744931363be129ab51b1b666c9	__tests__/vc143-features.test.ts
 b23268d7d70e7cefa43b2689b9c84aa376d53d34	__tests__/vc144-mustfix.test.ts
 be4bb6fdb9cf1e3a7c107897ba08d04a0d52bf82	__tests__/vc145-features.test.ts
@@ -129,7 +130,8 @@ aa284fab3eff62f2b7135ab3f2d19f2e6c92871a	__tests__/vc153-followup.test.ts
 9b332587fd90028728153dda3d7dd0ae1be5ba77	__tests__/vc156-qa-fixes.test.ts
 19e4a7c57eb9d24839352883f2d5d588d3f9d47a	__tests__/vc156-rebuild.test.ts
 8ad9866301880cc833b414d9344aa31e7d63d06a	__tests__/vc156-stop-pin.test.ts
-d9eecf227aa76ebc9a5ab13237f609cb2d8e88f0	__tests__/weather-203.test.ts
+12a03e76cd7c70c5c7c11d7889af05982be91f6b	__tests__/weather-203.test.ts
+55ea9e528910a92af7194b9362bd200668c1cad6	__tests__/weather-proxy-2135.test.ts
 ca097ed59745d977cb566766ddb5a9535cd91dcf	app.config.js
 055d9f4239fe6ec698f9a32153c9410bc400c7d2	app.json
 7113b0c12fe77f8da080a085862da14ba0d04009	assets/android-icon-background.png
@@ -253,7 +255,7 @@ aa665c7d1c40ceccc9adc4bc790f2f9381024fd9	plugins/with-backup-rules.js
 74e877e367cee74cbc51d8a54932070c5c0ad33a	plugins/with-dial-queries.js
 3d6b2c0c529119dbaad7e7fd4e06eb061e1d3b88	plugins/with-edge-to-edge.js
 61a0b4f05db358688ca8305bd1300ca257900982	plugins/with-embedded-debug-bundle.js
-d7a72b63c98b64f423cf0de5e0679d87d2f7f34b	plugins/with-no-location-services.js
+e6e4526527efbc689346e4b4a210cae9cf73a762	plugins/with-no-location-services.js
 5785c0b217bc8ece4329cbef6eedd60878988874	plugins/with-release-resource-shrinking.js
 3ec35228e3c8044ef834e3189727cd96f7ed516b	plugins/with-share-target.js
 ea85cefda88fc9118c0ff7b47d8fe7d5cee24b3f	plugins/with-voice-foreground-service.js
@@ -263,7 +265,7 @@ db6538cf33618dd986848709ff2f21796e35d101	public/chat-preview-photo.jpg
 aae2ad9f76a65dc12eb063d0efb49549161d62c5	src/app/booking/[id].tsx
 9762fdbe5bffea419297cd909fd937ae624c940e	src/app/call-preview.tsx
 373a12403c8715e38238d230eb7e4b8041db3bb0	src/app/call.tsx
-0fc2766e95c7b277bed0f8200b215b6ed0981b1f	src/app/chat.tsx
+96acf3f69c2398e670bc5d2fb61518d97d5e1cf6	src/app/chat.tsx
 25c44ae6ed92c8836b87d661e0bc53c230fc534a	src/app/import.tsx
 a7b0fb3c9f72b71aa5a3ecf72623716227a12c35	src/app/index.tsx
 47345cf4897e3ae9d137c3e55d261bd507c2da20	src/app/location-why.tsx
@@ -286,7 +288,7 @@ b3df69b922f6bbce2ec54d732ab1452d9148e287	src/app/settings/help.tsx
 76f5510de533ff8e070d166765fff0155573d98d	src/app/settings/privacy.tsx
 91ca7f886ef82f18a6ded3eb57aad3158916de34	src/app/settings/profile.tsx
 aefe8e5d413bdaf87091cd09c25a2a48549e9972	src/app/settings/security.tsx
-4bb114960fbc71e34bb8f051afd4154de246124a	src/app/settings/support.tsx
+182cbb5680177a867de5251f752a957cf9f972ae	src/app/settings/support.tsx
 0f78df67b12f65827609e5ced2ec34d1bdc62028	src/app/settings/units.tsx
 5f048e9a97e020ab9d314ce8b68162dbb6cd5a3c	src/app/show-card.tsx
 b616671035813662eb59ac6cd3b8f876ee1eebbd	src/app/sign-in.tsx
@@ -343,7 +345,7 @@ fa37397bc6bdc6f6b6c172a12b90c1395898fd8a	src/components/calls/CallSession.native
 a22f2bdb9cf5c5cd2ca416b8bfd9e260bcbfcf9f	src/components/calls/TripVoiceCall.native.tsx
 6f9deefbcbd901fcc5087c6b7b4ac9217dc305fb	src/components/calls/TripVoiceCall.tsx
 e99b2e21717d421c65a9a1b2c5d033674d5dbb0f	src/components/chat/CallEntryRow.tsx
-77ce3ab464907b91a5fdeb9541fd837439a59015	src/components/chat/ChatExtras.tsx
+b867826a8204eb0e0f21e29d5b59b9a36ea9f8c7	src/components/chat/ChatExtras.tsx
 f995c6b0953d5f6fbb43ed8c244abb8fd4879787	src/components/chat/ChatMedia.tsx
 a123336a3aa5a8d3acd187345d48b0eb0b035c1d	src/components/icons.tsx
 a50f4ef36d21f55206e591aca6d66f9c53917713	src/components/payments/BalanceCard.tsx
@@ -372,10 +374,10 @@ de06a92ed83698731eee127c1b2590320704efb3	src/data/sample-chat.ts
 1a1481429c87bf0fc9013e4b6280121d9698c662	src/data/sample-rome.ts
 4dd784578e06988eb0b2ff339517d9eef2102924	src/data/sample-strings.ts
 c810d04a05557daceef20085693787b2e3ce5e2d	src/data/samples.ts
-3f2a849effeb37f3900516b8a9312c90626738bc	src/i18n/call-copy.ts
-e11427f188295de3ceda834e869c1b4a66c144a2	src/i18n/en.ts
-3b020c1b73c434488dafa8290c2c01d8bab34346	src/i18n/es.ts
-31dc681a50b791bb239e5d678abe6bc18c6032d1	src/i18n/he.ts
+cc6bdc75f4f93c7bed6369dbbf58c14db8bee054	src/i18n/call-copy.ts
+38d22db803f648d0120277bcf6679b32f6014db3	src/i18n/en.ts
+86fb107e982e2730820f7f1372675a166362c10e	src/i18n/es.ts
+b119be3022bff299c27b176bc99f6f82ce04dfb7	src/i18n/he.ts
 47a49de701614a0d46a5b3d30f70740cf4d9f286	src/i18n/i18n.ts
 756572344efb096595ce0e89e02c677cbea54de0	src/lib/account/delete-data.ts
 68ae5dca623497ebfc2fd1a5e352a4415a15d884	src/lib/api/client.ts
@@ -408,8 +410,8 @@ d50213317b026db575f2347e7c8e7505d7d407e5	src/lib/chat/chat-scroll.ts
 83b0f55a03f69900c4e353d8e17af4fb9e6fd529	src/lib/chat/day-separators.ts
 4f207ed7bee7332cb84f813ab7b79b439a573f68	src/lib/chat/extras.ts
 71caeec33b9dab178cb9fb3fb54efa64fb1c98af	src/lib/chat/item-ref.ts
-fa9d4d0103e9383f09a9fcf188c3bacd61bbe55d	src/lib/chat/media-capture.ts
-2fc0a59b82309b5fa31250be6cdd6f829eeadf65	src/lib/chat/media.ts
+9706c87bb70466c975f801d957e83c13d0163d95	src/lib/chat/media-capture.ts
+f9ec7c7824a8af3d893514166e638ed60d2aba20	src/lib/chat/media.ts
 acedfb0fc4fa1d0c817e05f449e45178d1d3fe5e	src/lib/chat/poller.ts
 1427f02614ddeac5c94adc58b5d20584ce4ae1e7	src/lib/chat/prefetch.ts
 409e75e0c39fd050fd361e0b13f6f36b63fc577a	src/lib/chat/push-seed.ts
@@ -572,9 +574,9 @@ c67f3bee79a2b5c87dabd86bb17464824c247b83	src/lib/wallet/personal-wallet.ts
 47474b48c6b71adfcd06de47f41f84d8807c6abd	src/lib/wallet/share-file.ts
 a9b4c8bc94e6858f5773ed6cceccc45cead2ea6e	src/lib/wallet/wallet-row-lines.ts
 724abe5de34e51652cdb86d26ae52e1d14b4d5d5	src/lib/weather/locations.ts
-117ab80fa4feb7cb70f82ee410eb12d6829e1c54	src/lib/weather/met-norway.ts
+f3554a6596ffc2b3370f006d73693557d93195e9	src/lib/weather/met-norway.ts
 7a2ddaac7b198794c1096d9e20591b232425516b	src/lib/weather/use-trip-weather.ts
-84f1f3a4178c6839b24de872638241072c270a86	src/lib/weather/weather-service.ts
+8db737c6913a94bf335ac5229687a40f4e369e32	src/lib/weather/weather-service.ts
 69a10d0e748ba24ed747b0918e60a3f7b502d1f9	src/theme/ThemeProvider.tsx
 6d7909f97051c09ea5c8cc2f4d9cb959341c7a95	src/theme/tokens.ts
 8b96fff6dcee2c5483ffe5058bbd96c962c1e113	src/types/companion.ts
