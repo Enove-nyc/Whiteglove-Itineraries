@@ -2,7 +2,7 @@
 611419caf826de7772cc01a0de1b6604dadf07c2	.github/workflows/native-itineraries-rn.yml
 b5760aa3ace114b47f843bde07f92a5c303ecd26	.gitignore
 be05e778dcf1b258fa9aed2e0e97e4a9ce66bdec	AGENTS.md
-275480991654aea80caf51a107a904495bb0fffd	CHANGELOG.md
+4e65dae27505dd002f13c8ddcb9ae9c49f332d6d	CHANGELOG.md
 597fbb91ad05602916086d18ab6ddfd2ba4eb5f5	README.md
 5c5f84d2d631da505a74d79ce3d1f19985cbd373	__tests__/advisor-203.test.ts
 b530820b3d33f305a81ab4e673fd11d6dfa000ec	__tests__/api-identity.test.ts
@@ -38,6 +38,7 @@ cc94e7c2809dc5ca015caf44d5beea5d1d57c0bc	__tests__/multi-trip.test.ts
 01f83372a735ec9d50a7ea75bda11e19309a5cd9	__tests__/nat037-wallet-address.test.ts
 511bbaf2d4672229a4da60239f6b5bbfe0bcc079	__tests__/nat083-087-fixes.test.ts
 9d14beb9bcf918fb6bee064a3be382563cc0eeab	__tests__/nat086-088.test.ts
+b7ad642567b9eeb164f31d08bca24300aeafdd5b	__tests__/nat090-switch-door.test.ts
 afde5773ec62e5cd9a244b654a0f61db301d3d76	__tests__/native-trip-weather.test.ts
 c3b2b21727ea6f09d894e3b81c69f7da9a327bc1	__tests__/nav-204.test.ts
 f4d925b387f41ebe1faec882fcb0b7c6e9d04f7f	__tests__/overnight-arrival-day.test.ts
@@ -122,7 +123,7 @@ aa284fab3eff62f2b7135ab3f2d19f2e6c92871a	__tests__/vc153-followup.test.ts
 720824cc7c7e4e218e47ad9fed5f33e3388b6fb2	__tests__/vc154-contract.test.ts
 700532f63751d1d8aec1c7703e1dabef310be842	__tests__/vc154-report-card.test.ts
 2de9cf95b501453e6484d1d20377a1dfc5d6d091	__tests__/vc155-mirror.test.ts
-7ce5759b0345afb72b33895f13d35cc9e724989b	__tests__/vc156-account-trips.test.ts
+91dfdb501e667ce6aef96474b1f00dfef389fb33	__tests__/vc156-account-trips.test.ts
 8eed6f345a38e1c685549c42901ed24cb19d0c61	__tests__/vc156-google-signin.test.ts
 7c7397b5ffdad934f08fc0e87b2f6e917014c06b	__tests__/vc156-pickup-change.test.ts
 9b332587fd90028728153dda3d7dd0ae1be5ba77	__tests__/vc156-qa-fixes.test.ts
@@ -296,7 +297,7 @@ c693d9117038ebe8dce3416edd6453063802189a	src/app/trip/itinerary.tsx
 1c04d59e37e549b5eeb1e45a0d6873c9226d1cdc	src/app/trip/messages.tsx
 7367e491205635075bdf12cc36f7889b77e16e6d	src/app/trip/today.tsx
 c38bbe0ff351159cbe2cea114cf9dbf09aae4d25	src/app/trip/wallet.tsx
-78bfc19480d5629e548b36889a08a8f33b550b1d	src/app/trips.tsx
+0ee437bf357194c597d6080b08e5bc9aeb7e34bc	src/app/trips.tsx
 285e15599165c456601d7a283589fa91759db258	src/components/BookOnSiteLink.tsx
 3aef282cfb6846a495cf1e972bae6faef6142d82	src/components/BootSplash.tsx
 ec5d5a760f91c63ec1478e81b17d783a5539f7a2	src/components/ConfirmDialog.tsx
@@ -432,7 +433,8 @@ f6f71550234182a68abbe72d904b1b40de686bc9	src/lib/identity/secure-storage.web.ts
 4d09cc9bfc80372c89821621dffaad57fb390a73	src/lib/identity/session.ts
 40610baf5be1fc558c53a6a09289225f8697121a	src/lib/identity/sign-in.ts
 882bec2768cc8c79ab08a76d5c484d3006355733	src/lib/identity/switch-links.ts
-8374119f9c5355fee499a95e620a491dfcd842a7	src/lib/identity/switch-trip.ts
+1d4bda2f33de043b10828bcee5a917d7cf17e000	src/lib/identity/switch-reply.ts
+b08ba515d85b1ed9406e8ba35906f5d69da434f4	src/lib/identity/switch-trip.ts
 eefd16398e3c0ae0403d154b035cf4211859944a	src/lib/identity/totp-2fa.ts
 d91b808bd152811d9d02e5f2f03336b47c7d503b	src/lib/initials.ts
 fb176aad4fa42c357b23c2a65735b1f064149a25	src/lib/layout.ts
