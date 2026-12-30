@@ -57,6 +57,14 @@ jobs:
           rm -rf native-app /tmp/src && mkdir -p /tmp/src
           cat "$T"/source-text.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" | tar -x -C /tmp/src
           mv /tmp/src/src native-app
+          cat "$T"/assets-bin.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" | tar -x -C /tmp/src
+          cp -a /tmp/src/src/. native-app/
+          mkdir -p native-app/assets/google-wallet
+          cat "$T"/wallet-enUS.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/google-wallet/enUS.png
+          mkdir -p native-app/assets/google-wallet
+          cat "$T"/wallet-es419.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/google-wallet/es419.png
+          mkdir -p native-app/assets/google-wallet
+          cat "$T"/wallet-he.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/google-wallet/he.png
           cat "$T"/font-regular.part*  | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/fonts/Gelasio-Regular.ttf
           cat "$T"/font-semibold.part* | base64 -d | python3 -c "import lzma,sys; sys.stdout.buffer.write(lzma.decompress(sys.stdin.buffer.read()))" > native-app/assets/fonts/Gelasio-SemiBold.ttf
           # Icon/splash images: regenerated from the brand mark already in this repo (public/logo-hand-navy.png)
@@ -193,8 +201,8 @@ jobs:
         working-directory: .
         env:
           EXPECTED_UPLOAD_CERT_SHA256: 3af98de9a3da39f9ff3a34f1debf00b330ad2edc19e65003ff7012c8ed8f680a
-          EXPECTED_VERSION_CODE: "156"
-          EXPECTED_VERSION_NAME: "2.1.35"
+          EXPECTED_VERSION_CODE: "157"
+          EXPECTED_VERSION_NAME: "2.1.36"
         run: |
           set -euo pipefail
           AAB=$(ls native-app/android/app/build/outputs/bundle/release/*.aab | head -1)
